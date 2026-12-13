@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_title">Kilocoach</string>
+    <string name="dashboard_title_week">Kilocoach – Woche %1$d</string>
+    <string name="dashboard_nothing_logged">Noch nichts erfasst</string>
+    <plurals name="dashboard_open_days">
+        <item quantity="one">%1$d Vortag ohne Einträge</item>
+        <item quantity="other">%1$d Vortage ohne Einträge</item>
+    </plurals>
+    <plurals name="dashboard_weight_hint">
+        <item quantity="one">Letzte Messung vor %1$d Tag</item>
+        <item quantity="other">Letzte Messung vor %1$d Tagen</item>
+    </plurals>
+    <string name="dashboard_weight_enter">Gewicht eintragen</string>
+    <string name="dashboard_add_meal">Mahlzeit</string>
+    <string name="dashboard_add_activity">Aktivität</string>
+    <string name="dashboard_add_drink">Getränk</string>
+    <string name="dashboard_open_day_check">Tagescheck</string>
+    <string name="daycheck_title">Tagescheck</string>
+    <string name="daycheck_intake_label">Zufuhr</string>
+    <string name="daycheck_tdee_label">Verbrauch</string>
+    <string name="daycheck_meals">Mahlzeiten</string>
+    <string name="daycheck_activities">Aktivitäten</string>
+    <string name="daycheck_none">Keine Einträge</string>
+    <string name="daycheck_minutes">%1$d min</string>
+    <string name="daycheck_add_meal">Mahlzeit ergänzen</string>
+    <string name="daycheck_add_activity">Aktivität ergänzen</string>
+    <string name="daycheck_status_today">Heute – zählt ab 03:00</string>
+    <string name="daycheck_status_closed">Zählt in der Auswertung</string>
+    <string name="daycheck_status_open_past">Ohne Einträge – zählt nicht</string>
+    <string name="daycheck_status_invalid">Ungültig (zählt nicht)</string>
+    <string name="daycheck_invalid_hint">Die Zufuhr (%1$s) liegt unter der Mindestzufuhr von %2$s. Der Tag zählt nicht in Auswertung und Prognose. Du kannst jederzeit etwas ergänzen.</string>
+    <string name="dashboard_week_title">Diese Woche</string>
+    <string name="dashboard_today_title">Heute</string>
+    <string name="dashboard_week_avg">⌀ %1$s</string>
+    <string name="dashboard_week_few">zu wenig Daten</string>
+    <string name="dashboard_week_days">%1$d von %2$d Tagen</string>
+    <string name="dashboard_week_sub">KW %1$d · %2$s</string>
+    <string name="dashboard_week_description">Diese Woche, Durchschnitt %1$s pro Tag, %2$s</string>
+    <string name="dashboard_week_description_few">Diese Woche, zu wenig Daten, %1$s</string>
+    <string name="weeks_title">Wochen</string>
+    <string name="weeks_back">Zurück</string>
+    <string name="weeks_line">⌀ %1$s/Tag · Summe %2$s · %3$d von %4$d Tagen</string>
+    <string name="weeks_line_few">zu wenig Daten · %1$d von %2$d Tagen</string>
+    <string name="weeks_since_start">Seit Start</string>
+    <string name="weeks_cumulative_empty">Noch keine abgeschlossenen Tage</string>
+    <string name="weeks_soll">Soll: %1$s</string>
+    <string name="weeks_ist">Ist: %1$s</string>
+    <string name="weeks_diff">Differenz zum Plan %1$s</string>
+    <string name="weeks_diff_less">(weniger Defizit als geplant)</string>
+    <string name="weeks_diff_more">(mehr Defizit als geplant)</string>
+    <string-array name="weeks_weekdays_short">
+        <item>Mo</item>
+        <item>Di</item>
+        <item>Mi</item>
+        <item>Do</item>
+        <item>Fr</item>
+        <item>Sa</item>
+        <item>So</item>
+    </string-array>
+    <string-array name="weeks_weekdays_long">
+        <item>Montag</item>
+        <item>Dienstag</item>
+        <item>Mittwoch</item>
+        <item>Donnerstag</item>
+        <item>Freitag</item>
+        <item>Samstag</item>
+        <item>Sonntag</item>
+    </string-array>
+    <string name="weeks_cell_deficit">%1$s, Defizit %2$s</string>
+    <string name="weeks_cell_surplus">%1$s, Überschuss %2$s</string>
+    <string name="weeks_cell_balanced">%1$s, ausgeglichen</string>
+    <string name="weeks_cell_very_large_deficit">%1$s, sehr großes Defizit %2$s</string>
+    <string name="weeks_cell_invalid">%1$s, ungültig</string>
+    <string name="weeks_cell_open">%1$s, nichts eingetragen</string>
+    <string name="weeks_cell_open_day">Tagescheck öffnen</string>
+    <string name="weeks_cell_balanced_text">±0</string>
+    <string name="weeks_period_kw">KW %1$d · %2$s</string>
+    <string name="weeks_chip_tended">Woche gepflegt</string>
+    <string name="weeks_chip_slightly_negative">Leicht im Minus</string>
+    <string name="weeks_chip_goal_days">%1$d× Tagesziel</string>
+    <string name="dashboard_streak_title">Streak</string>
+    <string name="dashboard_streak_description">Streak %1$s, nächstes Ziel %2$s</string>
+    <string name="dashboard_streak_goal_flag">Ziel %1$d Tage</string>
+    <string name="dashboard_streak_dot_open">%1$s, nichts eingetragen, Tagescheck öffnen</string>
+    <string name="dashboard_streak_dot_today">Heute</string>
+    <string name="dashboard_streak_chip_week_tended">Woche gepflegt</string>
+    <plurals name="dashboard_streak_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <plurals name="dashboard_streak_days_unit">
+        <item quantity="one">Tag</item>
+        <item quantity="other">Tage</item>
+    </plurals>
+    <plurals name="dashboard_streak_days_dative">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tagen</item>
+    </plurals>
+    <string-array name="dashboard_streak_running">
+        <item>Stark: Du hast %1$s in Folge eingetragen.</item>
+        <item>Läuft: %1$s am Stück eingetragen. Weiter so!</item>
+        <item>Dranbleiben zahlt sich aus: %1$s in Folge.</item>
+        <item>Schön konstant: %1$s hintereinander eingetragen.</item>
+        <item>%1$s in Folge – das ist Routine.</item>
+    </string-array>
+    <string-array name="dashboard_streak_running_one">
+        <item>Gestern eingetragen – das ist der Anfang einer Serie.</item>
+        <item>Eine Serie beginnt: Gestern ist drin. Weiter so!</item>
+        <item>Guter Start: Gestern ist eingetragen.</item>
+        <item>Der erste Tag der Serie steht. Bleib dran!</item>
+    </string-array>
+    <string-array name="dashboard_streak_waiting">
+        <item>Gestern fehlt noch – trag nach, dann läuft deine Serie mit %1$s weiter.</item>
+        <item>Kleine Lücke bei gestern: Trag nach, damit deine Serie von %1$s nicht abreißt.</item>
+        <item>Deine Serie von %1$s wartet auf gestern. Ein Nachtrag, und sie läuft weiter.</item>
+        <item>Gestern ist noch offen. Trag es nach, dann bleibt deine Serie von %1$s erhalten.</item>
+    </string-array>
+    <string-array name="dashboard_streak_fresh">
+        <item>Eine neue Serie startet: Bleib dran!</item>
+        <item>Frischer Start: Mit dem nächsten Eintrag beginnt eine neue Serie.</item>
+        <item>Los geht\'s: Einmal eintragen bitte!</item>
+        <item>Eine neue Serie wartet auf ihren ersten Tag.</item>
+    </string-array>
+    <string-array name="dashboard_streak_goal">
+        <item>Gestern: Tagesziel erreicht. Weiter so!</item>
+        <item>Gestern hat es gepasst: Tagesziel erreicht!</item>
+        <item>Tagesziel von gestern erreicht. Schön!</item>
+        <item>Gestern genau im Zielbereich – stark.</item>
+    </string-array>
+    <string-array name="dashboard_streak_slight_deficit">
+        <item>Gestern leicht im Minus – bleib stark!</item>
+        <item>Gestern ein kleines Minus (%1$s). Das passt.</item>
+        <item>Gestern Verbrauch unterboten: ruhig und stetig.</item>
+        <item>Gestern leicht im Minus. Du packst das!</item>
+    </string-array>
+    <string-array name="dashboard_streak_balanced">
+        <item>Gestern exakt ausgeglichen: ±0 kcal.</item>
+        <item>Gestern Punktlandung ±0: Zumindest wirst du so nicht fetter! *Zwinkersmiley*. </item>
+        <item>Gestern genau auf Verbrauch gegessen (±0 kcal). Bleib dran!</item>
+    </string-array>
+    <string-array name="dashboard_streak_small_surplus">
+        <item>Gestern knapp drüber (%1$s) – kein Ding, heute geht es weiter.</item>
+        <item>Ein kleines Plus von gestern (%1$s). Das gleicht sich wieder aus.</item>
+        <item>Gestern ein bisschen mehr gefuttert als verbraucht (%1$s). Halb so wild.</item>
+        <item>Gestern leicht im Plus (%1$s). Heute einfach weitermachen.</item>
+    </string-array>
+    <string-array name="dashboard_streak_surplus">
+        <item>Okay, du hattest einen Cheatday: %1$s. Heute Kurs halten!</item>
+        <item>Gestern ging es über den Verbrauch: %1$s. Heute ist ein neuer Tag.</item>
+        <item>Gestern etwas mehr gegessen als verbraucht (%1$s). Kein Drama, aber bleib auf Kurs.</item>
+        <item>Ein Tag im Plus (%1$s) gehört dazu. Heut wieder Stärke zeigen.</item>
+        <item>Oh (%1$s) drüber: Du machst einen Cheatday, ohne mich einzuladen?</item>
+    </string-array>
+    <string-array name="dashboard_streak_very_large_deficit">
+        <item>Gestern war das Defizit sehr groß (%1$s). Gönn dir heute ruhig etwas mehr.</item>
+        <item>Gestern lag die Bilanz bei %1$s. Ungesund! Iss heute ausreichend.</item>
+        <item>Satte (%1$s)? Iss ruhig mehr, diese App funktioniert nicht für Radikaldiäten. </item>
+        <item>Übles Defizit (%1$s). Bist du im Hungerstreik? Iss mal was!</item>
+        <item>Sehr großes Defizit gestern (%1$s). Pass auf dich auf.</item>
+    </string-array>
+    <string-array name="dashboard_streak_invalid">
+        <item>Gestern lag die Zufuhr unter der Mindestzufuhr, der Tag zählt nicht. Iss heute bitte ausreichend.</item>
+        <item>Sorry, wenn du zu wenig isst, kann ich dich nicht erfassen. Heute gönn dir genug.</item>
+        <item>Gestern war die Zufuhr sehr niedrig. Fehlt vielleicht noch ein Eintrag? Sonst: Heute ausreichend essen.</item>
+        <item>Das war gestern zu wenig. Achte darauf, ausreichend zu essen.</item>
+    </string-array>
+</resources>

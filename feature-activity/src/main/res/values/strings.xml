@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="activity_title">Aktivitäten</string>
+    <string name="activity_add">Aktivität hinzufügen</string>
+    <string name="activity_manage_types">Typen verwalten</string>
+    <string name="activity_sum">Summe: %1$s</string>
+    <string name="activity_empty">Noch keine Aktivität erfasst</string>
+    <string name="activity_unknown_type">Unbekannter Typ</string>
+    <string name="activity_minutes" tools:ignore="PluralsCandidate">%1$d min</string>
+    <string name="activity_km">%1$s km</string>
+    <string name="activity_source_manual">Manuell</string>
+    <string name="activity_source_health_connect">Health Connect</string>
+    <plurals name="activity_steps_count">
+        <item quantity="one">%1$s Schritt</item>
+        <item quantity="other">%1$s Schritte</item>
+    </plurals>
+    <string name="activity_steps_name">%1$s (Schritte)</string>
+    <string name="activity_counts">Zählt mit</string>
+    <string name="activity_possibly_double">möglicherweise doppelt</string>
+    <string name="activity_pick_type">Typ wählen</string>
+    <string name="activity_dialog_add">Hinzufügen</string>
+    <string name="activity_dialog_save">Speichern</string>
+    <string name="activity_dialog_cancel">Abbrechen</string>
+    <string name="activity_dialog_delete">Löschen</string>
+    <string name="activity_dialog_edit_title">%1$s bearbeiten</string>
+    <string name="activity_duration_label">Dauer (Minuten)</string>
+    <string name="activity_preview_kcal">≈ %1$s</string>
+    <string name="activity_blocked_hint">Bitte zuerst den MET-Wert festlegen</string>
+    <string name="activity_blocked_edit">Typ bearbeiten</string>
+    <string name="activity_deleted">Eintrag gelöscht</string>
+    <string name="activity_undo">Rückgängig</string>
+
+    <string name="activity_types_title">Aktivitätstypen</string>
+    <string name="activity_type_new">Neuer Typ</string>
+    <string name="activity_type_new_title">Neuer Typ</string>
+    <string name="activity_type_edit_title">Typ bearbeiten</string>
+    <string name="activity_type_met">MET %1$s</string>
+    <string name="activity_type_met_explanation">Ermittle für deine Sportart in der passenden Intensität das metabolische Äquivalent (MET) und trage es hier ein. Die App berechnet daraus mit deinem Profil und der Dauer den Kalorienverbrauch.</string>
+    <string name="activity_type_name_label">Name</string>
+    <string name="activity_type_met_label">MET</string>
+    <string name="activity_type_delete_blocked">Dieser Typ wird noch von Einträgen verwendet und kann nicht gelöscht werden.</string>
+
+    <string name="activity_error_name_required">Bitte einen Namen eingeben</string>
+    <string name="activity_error_name_too_long" tools:ignore="PluralsCandidate">Höchstens %1$d Zeichen</string>
+    <string name="activity_error_name_duplicate">Diesen Namen gibt es schon</string>
+    <string name="activity_error_required">Bitte einen Wert eingeben</string>
+    <string name="activity_error_number">Bitte eine Zahl eingeben</string>
+    <string name="activity_error_whole">Nur ganze Zahlen</string>
+    <string name="activity_error_range">Zwischen %1$d und %2$d</string>
+    <string name="activity_open_daycheck">Tagescheck</string>
+</resources>

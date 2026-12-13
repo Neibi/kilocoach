@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_title_onboarding">Willkommen bei Kilocoach</string>
+    <string name="profile_title_profile">Profil</string>
+    <string name="profile_title_target_mark">Zielmarke</string>
+    <string name="profile_title_settings">Einstellungen</string>
+
+    <!-- Onboarding -->
+    <string name="profile_onboarding_intro">Vier Angaben genügen. Daraus berechnet die App deinen Grundumsatz.</string>
+    <string name="profile_onboarding_continue">Weiter</string>
+    <string name="profile_onboarding_save_failed">Speichern fehlgeschlagen. Bitte noch einmal versuchen.</string>
+
+    <!-- Formularfelder -->
+    <string name="profile_field_height">Größe (cm)</string>
+    <string name="profile_field_birth_year">Geburtsjahr</string>
+    <string name="profile_field_weight">Gewicht (kg)</string>
+    <string name="profile_field_sex">Geschlecht</string>
+    <string name="profile_sex_male">männlich</string>
+    <string name="profile_sex_female">weiblich</string>
+
+    <!-- Fehlertexte -->
+    <string name="profile_error_required">Pflichtfeld</string>
+    <string name="profile_error_invalid_number">Bitte eine Zahl eingeben, z. B. 80,5</string>
+    <string name="profile_error_invalid_whole_number">Bitte eine ganze Zahl eingeben</string>
+    <string name="profile_error_height_range">Größe zwischen %1$d und %2$d cm</string>
+    <string name="profile_error_weight_range">Gewicht zwischen %1$s und %2$s kg</string>
+    <string name="profile_error_birth_year_range">Geburtsjahr zwischen %1$d und %2$d</string>
+
+    <!-- Profilscreen -->
+    <string name="profile_edit">Bearbeiten</string>
+    <string name="profile_edit_title">Profil bearbeiten</string>
+    <string name="profile_save">Speichern</string>
+    <string name="profile_cancel">Abbrechen</string>
+    <string name="profile_value_height">Größe: %1$d cm</string>
+    <string name="profile_value_birth_year">Geburtsjahr: %1$d (Alter %2$d)</string>
+    <string name="profile_value_sex">Geschlecht: %1$s</string>
+    <string name="profile_value_current">Ist: %1$s (BMI %2$s)</string>
+    <string name="profile_value_trend">Trend: %1$s</string>
+    <string name="profile_value_bmr">Grundumsatz (Berechnungsbasis, aus Trend): %1$s</string>
+    <string name="profile_value_start_weight">Startgewicht: %1$s (seit %2$s)</string>
+    <string name="profile_no_weight">Noch keine Gewichtsmessung vorhanden.</string>
+
+    <!-- Zielmarke -->
+    <string name="profile_target_deficit">Zieldefizit: %1$s pro Tag</string>
+    <string name="profile_target_loss_estimate">Erwarteter Verlust in 6 Monaten: ca. %1$s kg (Schätzung)</string>
+    <string name="profile_target_locked_hint">Nach deinen bisherigen Werten ist im Moment kein Defizit von mindestens 100 kcal pro Tag möglich. Der Regler ist deshalb gesperrt.</string>
+    <string name="profile_target_weight_label">Zielgewicht in kg (optional)</string>
+    <string name="profile_target_weight_min_hint">mindestens %1$s kg</string>
+    <string name="profile_target_weight_error">Bitte einen Wert ab %1$s kg eingeben</string>
+    <string name="profile_target_weight_apply">Übernehmen</string>
+
+    <!-- Einstellungen -->
+    <string name="profile_settings_base_factor">Basisfaktor</string>
+    <string name="profile_settings_factor_decrease">−</string>
+    <string name="profile_settings_factor_increase">+</string>
+    <string name="profile_reminder_title">Abend-Erinnerung</string>
+    <string name="profile_reminder_switch">Täglich erinnern, den Tag abzuschließen</string>
+    <string name="profile_reminder_time">Uhrzeit %1$s</string>
+    <string name="profile_reminder_time_title">Uhrzeit der Erinnerung</string>
+    <string name="profile_reminder_time_range">Erlaubt sind 12:00 bis 23:59 Uhr.</string>
+    <string name="profile_reminder_ok">OK</string>
+    <string name="profile_reminder_cancel">Abbrechen</string>
+
+    <!-- Daten (Export/Import) -->
+    <string name="profile_data_title">Daten</string>
+    <string name="profile_data_export_json">Daten exportieren (JSON)</string>
+    <string name="profile_data_import">Daten importieren</string>
+    <string name="profile_data_export_csv">Tabellen exportieren (CSV)</string>
+    <string name="profile_data_ok">OK</string>
+    <string name="profile_data_export_ok">Die Datei wurde gespeichert.</string>
+    <string name="profile_data_export_failed">Der Export ist fehlgeschlagen. Bitte noch einmal versuchen oder einen anderen Speicherort wählen.</string>
+    <string name="profile_data_read_failed">Die Datei konnte nicht gelesen werden.</string>
+    <string name="profile_data_import_failed">Der Import ist fehlgeschlagen. Bitte noch einmal versuchen.</string>
+    <string name="profile_data_preview_title">Import-Vorschau</string>
+    <string name="profile_data_preview_version">Dateiversion: %1$d</string>
+    <string name="profile_data_preview_range">Zeitraum: %1$s bis %2$s</string>
+    <string name="profile_data_count_line">%1$s: %2$d</string>
+    <string name="profile_data_warning_line">Hinweis (%1$d×): %2$s</string>
+    <string name="profile_data_mode_merge">Zusammenführen</string>
+    <string name="profile_data_mode_merge_hint">Vorhandene Daten bleiben, neuere Einträge aus der Datei gewinnen.</string>
+    <string name="profile_data_mode_replace">Ersetzen</string>
+    <string name="profile_data_replace_warning">Achtung: Alle vorhandenen Daten in der App werden gelöscht und durch den Inhalt der Datei ersetzt. Vorher wird ein Sicherheits-Backup angelegt.</string>
+    <string name="profile_data_import_confirm">Importieren</string>
+    <string name="profile_data_result_title">Import abgeschlossen</string>
+    <string name="profile_data_result_line">%1$s: %2$d hinzugefügt, %3$d aktualisiert, %4$d unverändert</string>
+    <string name="profile_data_result_backup">Der vorherige Stand wurde als Sicherheits-Backup in der App abgelegt.</string>
+    <string name="profile_data_error_title">Datei nicht importierbar</string>
+    <string name="profile_data_error_intro">Die Datei kann nicht importiert werden. Es wurde nichts verändert.</string>
+    <string name="profile_data_type_profile">Profil</string>
+    <string name="profile_data_type_weights">Gewichte</string>
+    <string name="profile_data_type_intake">Mahlzeiten und Getränke</string>
+    <string name="profile_data_type_dishes">Gerichte</string>
+    <string name="profile_data_type_drink_types">Getränketypen</string>
+    <string name="profile_data_type_activity_types">Aktivitätstypen</string>
+    <string name="profile_data_type_activities">Aktivitäten</string>
+    <string name="profile_data_type_day_records">Tagesabschlüsse</string>
+    <string name="profile_data_type_settings">Einstellungen</string>
+    <string name="profile_data_type_periods">Einstellungsperioden</string>
+    <string name="profile_data_err_not_json">Das ist keine Kilocoach-Sicherung (kein gültiges JSON).</string>
+    <string name="profile_data_err_no_version">Die Datei enthält keine Versionsangabe.</string>
+    <string name="profile_data_err_newer">Die Datei stammt aus einer neueren Version der App. Bitte die App aktualisieren.</string>
+    <string name="profile_data_err_unknown_version">Die Version der Datei wird nicht unterstützt.</string>
+    <string name="profile_data_err_missing_field">In der Datei fehlen Pflichtangaben.</string>
+    <string name="profile_data_err_duplicate">Die Datei enthält doppelte Einträge.</string>
+    <string name="profile_data_err_negative_kcal">Die Datei enthält negative Kalorienwerte.</string>
+    <string name="profile_data_err_kg">Die Datei enthält ungültige Gewichte.</string>
+    <string name="profile_data_err_enum">Die Datei enthält unbekannte Werte.</string>
+    <string name="profile_data_err_invalid">Die Datei enthält ungültige Werte.</string>
+    <string name="profile_data_err_migration">Die Datei konnte nicht auf die aktuelle Version umgestellt werden.</string>
+    <string name="profile_data_warn_dish">Verweis auf ein fehlendes Gericht wird entfernt</string>
+    <string name="profile_data_warn_drink">Verweis auf einen fehlenden Getränketyp wird entfernt</string>
+    <string name="profile_data_warn_activity">Aktivität mit fehlendem Typ zählt 0 kcal</string>
+    <string name="profile_sources_title">Quellen</string>
+    <string name="profile_sources_bls">Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0 – Deutsche Nährstoffdatenbank. Karlsruhe. Lizenz CC BY 4.0. In Kilocoach sind nur die Energiewerte übernommen.</string>
+    <string name="profile_sources_off">Produktdaten: Open Food Facts, Lizenz ODbL</string>
+    <string name="profile_sources_doi_url">https://doi.org/10.25826/Data20251217-134202-0</string>
+    <string name="profile_ai_title">KI</string>
+    <string name="profile_ai_key_title_openrouter">OpenRouter-Key</string>
+    <string name="profile_ai_key_title_gemini">Gemini-Key</string>
+    <string name="profile_ai_provider_openrouter">OpenRouter</string>
+    <string name="profile_ai_provider_gemini">Google Gemini</string>
+    <string name="profile_ai_nano_label">Gemini Nano (auf dem Gerät)</string>
+    <string name="profile_ai_nano_unavailable">Auf diesem Gerät nicht verfügbar</string>
+    <string name="profile_ai_nano_downloading">Wird geladen …</string>
+    <string name="profile_ai_nano_downloadable">Wird bei Auswahl geladen</string>
+    <string name="profile_ai_nano_ready">Bereit</string>
+    <string name="profile_ai_models_title">Modelle</string>
+    <string name="profile_ai_model_add">Modell hinzufügen</string>
+    <string name="profile_ai_model_delete">Modell löschen</string>
+    <string name="profile_ai_model_id_label">Modell-ID</string>
+    <string name="profile_ai_model_id_help">ID von openrouter.ai/models bzw. aus Google AI Studio kopieren, z. B. qwen/…:free</string>
+    <string name="profile_ai_model_ok">OK</string>
+    <string name="profile_ai_model_cancel">Abbrechen</string>
+    <string name="profile_portion_title">Portionsgrößen</string>
+    <string name="profile_portion_small">Klein</string>
+    <string name="profile_portion_large">Groß</string>
+    <string name="profile_portion_value">%1$d %%</string>
+    <string name="profile_portion_decrease">Weniger</string>
+    <string name="profile_portion_increase">Mehr</string>
+    <string name="profile_portion_hint">Gilt für den Portionsregler bei Foto-Schätzungen; Mittel ist immer 100 Prozent.</string>
+    <string name="profile_ai_free_hint">Kostenlose Modelle sind begrenzt und können deine Fotos zur Verbesserung ihrer Dienste nutzen.</string>
+    <string name="profile_ai_key_label">API-Key</string>
+    <string name="profile_ai_key_show">Zeigen</string>
+    <string name="profile_ai_key_hide">Verbergen</string>
+    <string name="profile_ai_key_save">Speichern</string>
+    <string name="profile_ai_key_clear">Key löschen</string>
+    <string name="profile_ai_key_present">Key hinterlegt</string>
+    <string name="profile_ai_key_absent">Kein Key hinterlegt</string>
+
+    <!-- Health Connect (Aufgabe 29, D-96) -->
+    <string name="profile_hc_title">Health Connect</string>
+    <string name="profile_hc_status_connected">Verbunden: Schritte werden übernommen.</string>
+    <string name="profile_hc_status_not_connected">Nicht verbunden.</string>
+    <string name="profile_hc_status_needs_install">Health Connect ist nicht installiert – im Play Store installieren.</string>
+    <string name="profile_hc_status_unavailable">Health Connect ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="profile_hc_denied">Ohne Berechtigung kann die App keine Schritte lesen. Du kannst sie jederzeit erneut erteilen.</string>
+    <string name="profile_hc_no_walking_type">Es gibt keinen Aktivitätstyp „Gehen“. Ohne ihn werden keine Schritte übernommen.</string>
+    <string name="profile_hc_baseline">Schritte-Sockel pro Tag</string>
+    <string name="profile_hc_baseline_value">%1$d</string>
+    <string name="profile_hc_baseline_decrease">Sockel um 500 Schritte verringern</string>
+    <string name="profile_hc_baseline_increase">Sockel um 500 Schritte erhöhen</string>
+    <string name="profile_hc_hint">Schritte über dem Sockel zählen als „Gehen“ (100 Schritte = 1 Minute). Der Basisfaktor sollte einen Tag mit etwa so vielen Schritten abbilden. Trage Gehen deshalb nicht zusätzlich von Hand ein. Eine Änderung des Sockels gilt ab heute, nicht für gestern oder frühere Tage.</string>
+    <string name="profile_hc_privacy">Die App liest nur Schritte, und zwar die von Google Fit. Die Daten bleiben auf dem Gerät und werden nicht weitergegeben.</string>
+</resources>

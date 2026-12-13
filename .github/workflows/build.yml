@@ -1,0 +1,46 @@
+# Prüft bei jedem Push und Pull Request, dass der Kotlin-Code kompiliert, die Unit-Tests
+# grün sind und Lint keine neuen Fehler findet (entspricht scripts/check.sh der Sandbox).
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Java 25 (für den Gradle-Daemon)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Android-SDK-Pakete
+        run: |
+          api=$(grep -oP 'COMPILE_SDK\s*=\s*\K[0-9]+' build-logic/convention/src/main/kotlin/KilocoachBuild.kt)
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$api.0" "build-tools;36.0.0" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Build, Unit-Tests, Lint
+        run: ./gradlew assembleDebug testDebugUnitTest :core-domain:test lintDebug --continue --no-configuration-cache
+
+      - name: Testberichte bei Fehlern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: berichte
+          path: |
+            **/build/reports/
+            **/build/test-results/
+          retention-days: 7

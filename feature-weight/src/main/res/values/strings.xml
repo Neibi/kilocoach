@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weight_title">Gewicht</string>
+    <string name="weight_trend">Trend %1$s</string>
+    <string name="weight_new">Gewicht erfassen</string>
+    <string name="weight_empty">Noch keine Messung.</string>
+    <string name="weight_edit_cd">Messung vom %1$s bearbeiten</string>
+    <string name="weight_delete_cd">Messung vom %1$s löschen</string>
+    <string name="weight_new_title">Gewicht erfassen</string>
+    <string name="weight_edit_title">Messung bearbeiten</string>
+    <string name="weight_date">Datum: %1$s</string>
+    <string name="weight_field_kg">Gewicht (kg)</string>
+    <string name="weight_error_invalid">Bitte eine Zahl eingeben, z. B. 79,6</string>
+    <string name="weight_error_range">Das Gewicht muss zwischen %1$d und %2$d kg liegen.</string>
+    <string name="weight_error_before_start">Das Datum liegt vor dem Starttag.</string>
+    <string name="weight_error_future">Das Datum liegt in der Zukunft.</string>
+    <string name="weight_save">Speichern</string>
+    <string name="weight_cancel">Abbrechen</string>
+    <string name="weight_ok">OK</string>
+    <string name="weight_delete">Löschen</string>
+    <string name="weight_delete_title">Messung löschen?</string>
+    <string name="weight_delete_text">Die Messung %1$s vom %2$s wird gelöscht.</string>
+    <string name="weight_deleted">Messung gelöscht</string>
+    <string name="weight_undo">Rückgängig</string>
+    <string name="weight_range_1w">1 W</string>
+    <string name="weight_range_2w">2 W</string>
+    <string name="weight_range_4w">4 W</string>
+    <string name="weight_range_3m">3 M</string>
+    <string name="weight_range_all">Alles</string>
+    <string name="weight_chart_empty">Keine Messung in diesem Zeitraum</string>
+    <string name="weight_chart_cd">Gewichtsdiagramm, Zeitraum %1$s, Trend %2$s, %3$d Messungen im Zeitraum</string>
+    <string name="weight_forecast_plan">Plan: Zielgewicht voraussichtlich am %1$s (Schätzung)</string>
+    <string name="weight_forecast_actual_range">Aktueller Verlauf: %1$s, möglich zwischen %2$s und %3$s (Schätzung)</string>
+    <string name="weight_forecast_actual_earliest">Aktueller Verlauf: %1$s, frühestens am %2$s (Schätzung)</string>
+    <string name="weight_forecast_too_little">Aktueller Verlauf: zu wenig Daten, mindestens 7 abgeschlossene Tage</string>
+    <string name="weight_forecast_not_reachable">Zielgewicht bei aktuellem Verlauf nicht erreichbar</string>
+    <string name="weight_forecast_reached">Zielgewicht laut Trend erreicht</string>
+    <string name="weight_forecast_no_target">Zielgewicht in den Einstellungen setzen</string>
+</resources>

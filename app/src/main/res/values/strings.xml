@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Kilocoach</string>
+    <string name="tab_today">Start</string>
+    <string name="tab_intake">Mahlzeiten</string>
+    <string name="tab_activity">Aktivitäten</string>
+    <string name="tab_weight">Gewicht</string>
+    <string name="tab_more">Mehr</string>
+    <string name="more_profile">Profil</string>
+    <string name="more_target_mark">Zielmarke</string>
+    <string name="more_settings">Einstellungen</string>
+    <string name="notification_permission_title">Abend-Erinnerung</string>
+    <string name="notification_permission_text">Kilocoach erinnert dich täglich daran, den Tag abzuschließen. Dafür braucht die App die Erlaubnis, Benachrichtigungen zu senden.</string>
+    <string name="notification_permission_continue">Weiter</string>
+    <string name="notification_permission_later">Nicht jetzt</string>
+    <string name="notification_hint_text">Benachrichtigungen sind ausgeschaltet. Die Abend-Erinnerung erscheint nicht.</string>
+    <string name="notification_hint_open">Einstellungen öffnen</string>
+
+    <!-- Health Connect (Aufgabe 29, D-96) -->
+    <string name="hc_connect">Mit Health Connect verbinden</string>
+    <string name="hc_rationale_title">Schritte aus Health Connect</string>
+    <string name="hc_rationale_text">Kilocoach liest nur deine Schritte, um sie als Gehen in die Kalorienbilanz einzurechnen. Die Daten bleiben auf dem Gerät und werden nicht weitergegeben. Die App schreibt nichts nach Health Connect und liest nicht im Hintergrund.</string>
+</resources>

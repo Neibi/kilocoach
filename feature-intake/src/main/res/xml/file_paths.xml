@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Nur cache/capture/ ist freigegeben (Temp-Fotos der Aufgabe 26, TempPhotoStore). -->
+    <cache-path name="capture" path="capture/" />
+</paths>

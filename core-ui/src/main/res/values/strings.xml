@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="placeholder_not_available">Noch nicht verfügbar</string>
+    <string name="number_field_invalid">Bitte eine Zahl eingeben</string>
+    <string name="balance_ring_unit">kcal</string>
+    <string name="balance_ring_unit_label">Bilanz</string>
+    <string name="balance_ring_description">Bilanz %1$s, Zufuhr %2$s von %3$s</string>
+    <string name="day_rings_of">von %1$s</string>
+    <string name="day_rainbow_description">Bilanz %1$s, Zufuhr %2$s, Verbrauch %3$s, davon Aktivität %4$s</string>
+    <string name="day_navigator_prev">Voriger Tag</string>
+    <string name="day_navigator_next">Nächster Tag</string>
+    <string name="day_navigator_today">Heute, %1$s</string>
+    <string name="day_navigator_ok">OK</string>
+    <string name="day_navigator_cancel">Abbrechen</string>
+</resources>

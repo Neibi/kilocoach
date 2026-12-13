@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_channel_name">Abend-Erinnerung</string>
+    <string name="notifications_channel_description">Tägliche Erinnerung, die Einträge des Tages zu prüfen</string>
+    <string name="notifications_evening_title">Kilocoach</string>
+    <string name="notifications_evening_text">Hast du heute alles eingetragen?</string>
+    <string name="notifications_action_add">Ergänzen</string>
+</resources>

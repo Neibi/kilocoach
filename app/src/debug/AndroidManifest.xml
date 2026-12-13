@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Nur Debug-Build: adb shell am broadcast -a de.apps.kilocoach.DEBUG_NOTIFY_IN_1_MIN -->
+    <application>
+        <receiver
+            android:name="de.apps.kilocoach.debug.DebugNotifyReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="de.apps.kilocoach.DEBUG_NOTIFY_IN_1_MIN" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

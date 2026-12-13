@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nur Fenster-Hintergrund und Splash vor Compose; hell/dunkel folgt dem System. Die Farben der UI kommen aus KilocoachTheme. -->
+    <style name="Theme.Kilocoach" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
