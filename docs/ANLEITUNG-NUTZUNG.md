@@ -506,6 +506,7 @@ Die App kann deine Tagesschritte aus **Health Connect** übernehmen. Es werden n
 1. Öffne „Mehr“, dann „Einstellungen“ und den Abschnitt „Health Connect“.
 2. Tippe auf **„Mit Health Connect verbinden“** und erlaube den Zugriff auf Schritte.
 3. Der Status ändert sich auf „Verbunden: Schritte werden übernommen.“
+4. Wichtig: Damit Health Connect die Schritte von Google Fit überhaupt zählen kann, müssen Sie in der Health Connect App auch Google Fit als Gesundheits-App mit Health Connect verbinden. 
 
 **Wie die Schritte zählen:**
 
