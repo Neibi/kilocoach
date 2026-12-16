@@ -2,6 +2,8 @@
 
 [![Build](https://github.com/dgi-ct/kilocoach/actions/workflows/build.yml/badge.svg)](https://github.com/dgi-ct/kilocoach/actions/workflows/build.yml)
 
+Das Projekt Kilocoach ist als Beispiel für einen Vibecoding-Artikel im Magazin c't entstanden. Den Code haben KI-Modelle geschrieben und die Inhalte dieses Repositorys stammen nahezu vollständig von der KI. Die entstandene App und ihre Funktionen haben wir auf mehreren Geräten manuell getestet: Auf einem Pixel 6, einem Samsung Galaxy S23 und einem Pixel 11 Pro.  
+
 Kilocoach ist eine private Android-App für die **Kalorienbilanz**. Sie zieht vom täglichen Verbrauch (Grundumsatz × Alltagsfaktor + Aktivitäten) die Zufuhr (Mahlzeiten und Getränke) ab. Daraus entstehen die Bilanz für den Tag und die Woche, ein geglätteter Gewichtstrend und eine Prognose zum Zielgewicht.
 
 - Mahlzeiten manuell, aus der eigenen Gerichteliste, mit Zutaten, per **Foto mit KI-Schätzung** oder per **Barcode** (Open Food Facts)
