@@ -6,6 +6,7 @@ package de.apps.kilocoach.aiestimation
 import android.graphics.BitmapFactory
 import com.google.mlkit.genai.common.DownloadStatus
 import com.google.mlkit.genai.common.FeatureStatus
+import com.google.mlkit.genai.common.GenAiException
 import com.google.mlkit.genai.prompt.Generation
 import com.google.mlkit.genai.prompt.GenerativeModel
 import com.google.mlkit.genai.prompt.ImagePart
@@ -17,6 +18,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first
 
+internal class NanoInferenceException(message: String, cause: Throwable? = null) : Exception(message, cause)
+
 interface NanoClient {
     /** Zustand des Modells auf dem Gerät. */
     suspend fun status(): OnDeviceStatus
@@ -24,7 +27,7 @@ interface NanoClient {
     /** Lädt das Modell und wartet bis zum Ende; `true` bei Erfolg. */
     suspend fun download(): Boolean
 
-    /** Schickt [image] (JPEG) mit [prompt] an das Modell; `null` ohne Antworttext oder bei Fehlern des Modells. */
+    /** Schickt [image] (JPEG) mit [prompt] an das Modell; `null` ohne Antworttext; Inferenzfehler werden für die Diagnose weitergereicht. */
     suspend fun generate(image: ByteArray, prompt: String): String?
 }
 
@@ -51,14 +54,16 @@ class MlKitNanoClient internal constructor(modelFactory: () -> GenerativeModel) 
     }
 
     override suspend fun generate(image: ByteArray, prompt: String): String? = withContext(Dispatchers.Default) {
-        val bitmap = BitmapFactory.decodeByteArray(image, 0, image.size) ?: return@withContext null
+        val bitmap = BitmapFactory.decodeByteArray(image, 0, image.size)
+            ?: throw NanoInferenceException("JPEG konnte nicht dekodiert werden (${image.size} Bytes)")
         try {
             val response = model.generateContent(generateContentRequest(ImagePart(bitmap), TextPart(prompt)) { temperature = 0.2f })
             response.candidates.firstOrNull()?.text
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            null
+            val code = if (e is GenAiException) " | AICore-Fehlercode: ${e.errorCode}" else ""
+            throw NanoInferenceException("${e.javaClass.simpleName}$code: ${e.message.orEmpty()}", e)
         } finally {
             bitmap.recycle()
         }

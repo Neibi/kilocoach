@@ -10,11 +10,13 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 private class FakeNano(var status: OnDeviceStatus = OnDeviceStatus.AVAILABLE) : NanoClient {
     var reply: String? = null
     var statusError = false
     var generateError = false
+    var inferenceError: NanoInferenceException? = null
     var generateCalls = 0
     var downloadCalls = 0
     var downloadGate: CompletableDeferred<Boolean>? = null
@@ -25,6 +27,7 @@ private class FakeNano(var status: OnDeviceStatus = OnDeviceStatus.AVAILABLE) : 
     }
     override suspend fun generate(image: ByteArray, prompt: String): String? {
         generateCalls++
+        inferenceError?.let { throw it }
         if (generateError) error("boom")
         return reply
     }
@@ -39,7 +42,10 @@ class GeminiNanoEstimatorTest {
             reply = """{"name":"Pasta","components":[{"name":"Nudeln, gekocht","grams":250,"kcalPer100g":150}]}"""
         }
         val r = GeminiNanoEstimator(fake, backgroundScope).estimate(img)
-        val est = assertIs<EstimateResult.Success>(r).estimate
+        val success = assertIs<EstimateResult.Success>(r)
+        assertTrue(success.diagnostic.orEmpty().contains("JSON erfolgreich"))
+        assertTrue(success.diagnostic.orEmpty().contains("Dauer:"))
+        val est = success.estimate
         assertEquals("Pasta", est.name)
         assertEquals(1, est.components.size)
     }
@@ -53,15 +59,21 @@ class GeminiNanoEstimatorTest {
     @Test fun textWithoutJsonOrNullIsInvalidResponse() = runTest {
         val fake = FakeNano().apply { reply = "Das sieht lecker aus." }
         val e = GeminiNanoEstimator(fake, backgroundScope)
-        assertEquals(EstimateResult.Failure(EstimateError.InvalidResponse), e.estimate(img))
+        val invalid = assertIs<EstimateResult.Failure>(e.estimate(img))
+        assertEquals(EstimateError.InvalidResponse, invalid.error)
+        assertTrue(invalid.diagnostic.orEmpty().contains("Das sieht lecker aus."))
         fake.reply = null
-        assertEquals(EstimateResult.Failure(EstimateError.InvalidResponse), e.estimate(img))
+        val empty = assertIs<EstimateResult.Failure>(e.estimate(img))
+        assertEquals(EstimateError.InvalidResponse, empty.error)
+        assertTrue(empty.diagnostic.orEmpty().contains("Leere KI-Antwort"))
     }
 
     @Test fun notAvailableIsUnavailableWithoutGenerate() = runTest {
         for (s in listOf(OnDeviceStatus.DOWNLOADABLE, OnDeviceStatus.DOWNLOADING, OnDeviceStatus.UNAVAILABLE)) {
             val fake = FakeNano(s).apply { reply = """{"name":"x","kcal":5}""" }
-            assertEquals(EstimateResult.Failure(EstimateError.Unavailable), GeminiNanoEstimator(fake, backgroundScope).estimate(img))
+            val failure = assertIs<EstimateResult.Failure>(GeminiNanoEstimator(fake, backgroundScope).estimate(img))
+            assertEquals(EstimateError.Unavailable, failure.error)
+            assertTrue(failure.diagnostic.orEmpty().contains(s.name))
             assertEquals(0, fake.generateCalls)
         }
     }
@@ -69,10 +81,21 @@ class GeminiNanoEstimatorTest {
     @Test fun exceptionsGiveUnavailable() = runTest {
         val fake = FakeNano().apply { generateError = true }
         val e = GeminiNanoEstimator(fake, backgroundScope)
-        assertEquals(EstimateResult.Failure(EstimateError.Unavailable), e.estimate(img))
+        val generationFailure = assertIs<EstimateResult.Failure>(e.estimate(img))
+        assertEquals(EstimateError.Unavailable, generationFailure.error)
+        assertTrue(generationFailure.diagnostic.orEmpty().contains("boom"))
         fake.statusError = true
         assertEquals(EstimatorCapability.UNAVAILABLE, e.capability())
-        assertEquals(EstimateResult.Failure(EstimateError.Unavailable), e.estimate(img))
+        val statusFailure = assertIs<EstimateResult.Failure>(e.estimate(img))
+        assertEquals(EstimateError.Unavailable, statusFailure.error)
+        assertTrue(statusFailure.diagnostic.orEmpty().contains("Statusabfrage"))
+    }
+
+    @Test fun inferenceFailurePreservesTechnicalDetails() = runTest {
+        val fake = FakeNano().apply { inferenceError = NanoInferenceException("AICore-Fehlercode: 607") }
+        val failure = assertIs<EstimateResult.Failure>(GeminiNanoEstimator(fake, backgroundScope).estimate(img))
+        assertEquals(EstimateError.InvalidResponse, failure.error)
+        assertTrue(failure.diagnostic.orEmpty().contains("AICore-Fehlercode: 607"))
     }
 
     @Test fun capabilityMapping() = runTest {

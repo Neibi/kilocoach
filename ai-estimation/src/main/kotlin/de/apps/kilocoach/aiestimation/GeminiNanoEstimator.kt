@@ -37,14 +37,50 @@ class GeminiNanoEstimator(
     }
 
     override suspend fun estimate(image: ByteArray): EstimateResult {
-        if (capability() != EstimatorCapability.AVAILABLE) return EstimateResult.Failure(EstimateError.Unavailable)
-        return try {
-            val text = client.generate(image, MealPrompt.TEXT) ?: return EstimateResult.Failure(EstimateError.InvalidResponse)
-            EstimateJsonParser.parse(text)?.let { EstimateResult.Success(it) } ?: EstimateResult.Failure(EstimateError.InvalidResponse)
+        val started = System.nanoTime()
+        var modelStatus = "unbekannt"
+        var raw: String? = null
+        fun diagnostic(stage: String, error: String? = null): String = buildString {
+            appendLine("Gemini Nano – lokale Diagnose")
+            appendLine("Modellstatus: $modelStatus")
+            appendLine("Dauer: ${(System.nanoTime() - started) / 1_000_000} ms")
+            appendLine("JPEG: ${image.size} Bytes")
+            appendLine("Ergebnis: $stage")
+            if (error != null) appendLine("Fehler: ${error.take(4000)}")
+            appendLine("KI-Rohantwort:")
+            val answer = raw
+            append(answer?.take(16000) ?: "(keine Antwort)")
+            if (answer != null && answer.length > 16000) append("\n[gekürzt]")
+        }
+
+        try {
+            val current = if (downloadRunning.get()) OnDeviceStatus.DOWNLOADING else client.status()
+            modelStatus = current.name
+            if (current != OnDeviceStatus.AVAILABLE) {
+                return EstimateResult.Failure(EstimateError.Unavailable, diagnostic("Modell nicht bereit"))
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            EstimateResult.Failure(EstimateError.Unavailable)
+            return EstimateResult.Failure(EstimateError.Unavailable, diagnostic("Statusabfrage fehlgeschlagen", "${e.javaClass.simpleName}: ${e.message}"))
+        }
+
+        return try {
+            raw = client.generate(image, MealPrompt.TEXT)
+            val text = raw
+            if (text.isNullOrBlank()) {
+                EstimateResult.Failure(EstimateError.InvalidResponse, diagnostic("Leere KI-Antwort"))
+            } else {
+                val estimate = EstimateJsonParser.parse(text)
+                if (estimate != null) EstimateResult.Success(estimate, diagnostic("JSON erfolgreich verarbeitet"))
+                else EstimateResult.Failure(EstimateError.InvalidResponse, diagnostic("JSON ungültig oder Werte nicht verwendbar"))
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: NanoInferenceException) {
+            EstimateResult.Failure(EstimateError.InvalidResponse, diagnostic("Lokale Inferenz fehlgeschlagen", e.message))
+        } catch (e: Exception) {
+            EstimateResult.Failure(EstimateError.Unavailable, diagnostic("Verarbeitung fehlgeschlagen", "${e.javaClass.simpleName}: ${e.message}"))
         }
     }
 

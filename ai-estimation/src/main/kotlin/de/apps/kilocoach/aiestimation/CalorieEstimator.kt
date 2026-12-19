@@ -13,8 +13,8 @@ enum class EstimateError { NoKey, Network, RateLimited, InvalidResponse, Unavail
 
 /** Ergebnis einer Schätzung. */
 sealed interface EstimateResult {
-    data class Success(val estimate: MealEstimate) : EstimateResult
-    data class Failure(val error: EstimateError) : EstimateResult
+    data class Success(val estimate: MealEstimate, val diagnostic: String? = null) : EstimateResult
+    data class Failure(val error: EstimateError, val diagnostic: String? = null) : EstimateResult
 }
 
 interface CalorieEstimator {

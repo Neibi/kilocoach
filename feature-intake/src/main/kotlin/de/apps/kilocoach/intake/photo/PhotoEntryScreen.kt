@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -134,8 +135,14 @@ fun PhotoEntryScreen(
                     OutlinedButton(onClick = viewModel::onCancel) { Text(stringResource(R.string.intake_photo_cancel)) }
                 }
             }
-            is PhotoState.Error -> ErrorContent(s.kind, onRetry = viewModel::onEstimate, onManual = onClose, onOpenAiSettings = onOpenAiSettings)
-            is PhotoState.Suggestion -> SuggestionContent(s, viewModel, onEdit)
+            is PhotoState.Error -> {
+                ErrorContent(s.kind, onRetry = viewModel::onEstimate, onManual = onClose, onOpenAiSettings = onOpenAiSettings)
+                s.diagnostic?.let { NanoDiagnosticContent(it) }
+            }
+            is PhotoState.Suggestion -> {
+                SuggestionContent(s, viewModel, onEdit)
+                s.diagnostic?.let { NanoDiagnosticContent(it) }
+            }
         }
     }
     }
@@ -152,6 +159,15 @@ private fun PhotoImage(uri: String) {
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
         )
+    }
+}
+
+@Composable
+private fun NanoDiagnosticContent(details: String) {
+    HorizontalDivider()
+    Text(stringResource(R.string.intake_photo_nano_diagnostics), style = MaterialTheme.typography.titleMedium)
+    SelectionContainer {
+        Text(details, style = MaterialTheme.typography.bodyMedium)
     }
 }
 

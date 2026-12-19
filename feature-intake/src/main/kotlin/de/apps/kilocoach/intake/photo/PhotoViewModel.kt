@@ -74,7 +74,7 @@ sealed interface PhotoState {
 
     data object Loading : PhotoState
 
-    data class Error(val kind: PhotoErrorKind) : PhotoState
+    data class Error(val kind: PhotoErrorKind, val diagnostic: String? = null) : PhotoState
 
     /**
      * Editierbarer Vorschlag. [kcalOverride] ist der von Hand eingegebene kcal-Wert (0 = Feld geleert, nicht speicherbar);
@@ -85,6 +85,7 @@ sealed interface PhotoState {
         val name: String,
         val kcalOverride: Int? = null,
         val factors: PortionFactors = PortionFactors(),
+        val diagnostic: String? = null,
     ) : PhotoState {
         val kcal: Int get() = kcalOverride ?: composition.kcal()
         val totalGrams: Int get() = composition.totalGrams
@@ -359,11 +360,11 @@ class PhotoViewModel(
                     return@launch
                 }
                 _state.value = when (val result = estimator.estimate(bytes)) {
-                    is EstimateResult.Failure -> PhotoState.Error(result.error.toKind())
+                    is EstimateResult.Failure -> PhotoState.Error(result.error.toKind(), result.diagnostic)
                     is EstimateResult.Success -> {
                         val factors = readFactors()
                         val composition = MealComposition.fromEstimate(result.estimate, resolveComponents(result.estimate))
-                        PhotoState.Suggestion(composition, composition.name, factors = factors)
+                        PhotoState.Suggestion(composition, composition.name, factors = factors, diagnostic = result.diagnostic)
                     }
                 }
             } finally {
