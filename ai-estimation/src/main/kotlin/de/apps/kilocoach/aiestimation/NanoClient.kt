@@ -7,6 +7,7 @@ import android.graphics.BitmapFactory
 import com.google.mlkit.genai.common.DownloadStatus
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.common.GenAiException
+import com.google.mlkit.genai.prompt.Candidate
 import com.google.mlkit.genai.prompt.Generation
 import com.google.mlkit.genai.prompt.GenerativeModel
 import com.google.mlkit.genai.prompt.ImagePart
@@ -20,6 +21,12 @@ import kotlinx.coroutines.flow.first
 
 internal class NanoInferenceException(message: String, cause: Throwable? = null) : Exception(message, cause)
 
+enum class NanoFinishReason { STOP, MAX_TOKENS, OTHER, UNKNOWN }
+
+data class NanoResponse(val text: String?, val finishReason: NanoFinishReason)
+
+internal const val NANO_MAX_OUTPUT_TOKENS = 1024
+
 interface NanoClient {
     /** Zustand des Modells auf dem Gerät. */
     suspend fun status(): OnDeviceStatus
@@ -27,8 +34,8 @@ interface NanoClient {
     /** Lädt das Modell und wartet bis zum Ende; `true` bei Erfolg. */
     suspend fun download(): Boolean
 
-    /** Schickt [image] (JPEG) mit [prompt] an das Modell; `null` ohne Antworttext; Inferenzfehler werden für die Diagnose weitergereicht. */
-    suspend fun generate(image: ByteArray, prompt: String): String?
+    /** Schickt [image] (JPEG) mit [prompt] an das Modell; enthält Antworttext und Abbruchgrund; Inferenzfehler werden für die Diagnose weitergereicht. */
+    suspend fun generate(image: ByteArray, prompt: String): NanoResponse
 }
 
 /** Der öffentliche Konstruktor nutzt `Generation.getClient()` (ML Kit bleibt so in ai-estimation); der Aufruf passiert erst beim ersten Zugriff (er kann auf nicht unterstützten Geräten scheitern). */
@@ -53,12 +60,22 @@ class MlKitNanoClient internal constructor(modelFactory: () -> GenerativeModel) 
         false
     }
 
-    override suspend fun generate(image: ByteArray, prompt: String): String? = withContext(Dispatchers.Default) {
+    override suspend fun generate(image: ByteArray, prompt: String): NanoResponse = withContext(Dispatchers.Default) {
         val bitmap = BitmapFactory.decodeByteArray(image, 0, image.size)
             ?: throw NanoInferenceException("JPEG konnte nicht dekodiert werden (${image.size} Bytes)")
         try {
-            val response = model.generateContent(generateContentRequest(ImagePart(bitmap), TextPart(prompt)) { temperature = 0.2f })
-            response.candidates.firstOrNull()?.text
+            val response = model.generateContent(generateContentRequest(ImagePart(bitmap), TextPart(prompt)) {
+                temperature = 0.2f
+                maxOutputTokens = NANO_MAX_OUTPUT_TOKENS
+            })
+            val candidate = response.candidates.firstOrNull()
+            val reason = when (candidate?.finishReason) {
+                Candidate.FinishReason.STOP -> NanoFinishReason.STOP
+                Candidate.FinishReason.MAX_TOKENS -> NanoFinishReason.MAX_TOKENS
+                Candidate.FinishReason.OTHER -> NanoFinishReason.OTHER
+                else -> NanoFinishReason.UNKNOWN
+            }
+            NanoResponse(candidate?.text, reason)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

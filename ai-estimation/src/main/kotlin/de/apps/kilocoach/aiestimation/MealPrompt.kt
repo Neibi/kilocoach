@@ -4,6 +4,13 @@
 package de.apps.kilocoach.aiestimation
 
 object MealPrompt {
+    // Kompakte lokale Prompts: Cloud-Modelle behalten TEXT unverändert.
+    const val NANO: String = """Erkenne die Mahlzeit im Bild. Schätze je Bestandteil Gramm und kcal je 100 g (Getränke: ml). Kurze deutsche Namen, auch wahrscheinliches Öl oder Soße. Höchstens 10 Bestandteile. Nur vollständiges JSON ohne Markdown. Bei keinem Essen: leere components-Liste.
+{"name":"Pasta","components":[{"name":"Nudeln","grams":250,"kcalPer100g":150}]}"""
+
+    const val NANO_RETRY: String = """Erkenne das Essen und schätze die sichtbaren Hauptbestandteile (maximal 6, inklusive wahrscheinlicher Fette/Soßen). Kurze deutsche Namen, Gramm bzw. ml und kcal pro 100 g. Nur kompaktes, abgeschlossenes JSON, keine Erklärung. Kein Essen: components leer.
+{"name":"Pasta","components":[{"name":"Nudeln","grams":250,"kcalPer100g":150}]}"""
+
     const val TEXT: String = """Du siehst ein Foto einer Mahlzeit oder eines Getränks. Bestimme die Mahlzeit und zerlege sie in ihre Bestandteile. Schätze für jeden Bestandteil das Gewicht in Gramm und den Brennwert in kcal pro 100 g.
 Regeln:
 - Verwende einfache deutsche Bezeichnungen wie in einer Nährwerttabelle, mit Zubereitungszustand, z. B. "Spaghetti, gekocht" oder "Hähnchenbrust, gebraten".

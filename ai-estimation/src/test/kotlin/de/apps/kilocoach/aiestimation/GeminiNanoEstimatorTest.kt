@@ -14,6 +14,8 @@ import kotlin.test.assertTrue
 
 private class FakeNano(var status: OnDeviceStatus = OnDeviceStatus.AVAILABLE) : NanoClient {
     var reply: String? = null
+    val replies = mutableListOf<NanoResponse>()
+    val prompts = mutableListOf<String>()
     var statusError = false
     var generateError = false
     var inferenceError: NanoInferenceException? = null
@@ -25,11 +27,12 @@ private class FakeNano(var status: OnDeviceStatus = OnDeviceStatus.AVAILABLE) : 
         downloadCalls++
         return downloadGate?.await() ?: true
     }
-    override suspend fun generate(image: ByteArray, prompt: String): String? {
+    override suspend fun generate(image: ByteArray, prompt: String): NanoResponse {
         generateCalls++
+        prompts.add(prompt)
         inferenceError?.let { throw it }
         if (generateError) error("boom")
-        return reply
+        return if (replies.isNotEmpty()) replies.removeAt(0) else NanoResponse(reply, NanoFinishReason.STOP)
     }
 }
 
@@ -48,6 +51,8 @@ class GeminiNanoEstimatorTest {
         val est = success.estimate
         assertEquals("Pasta", est.name)
         assertEquals(1, est.components.size)
+        assertEquals(1, fake.generateCalls)
+        assertEquals(listOf(MealPrompt.NANO), fake.prompts)
     }
 
     @Test fun simpleJsonGivesFallbackKcal() = runTest {
@@ -66,6 +71,27 @@ class GeminiNanoEstimatorTest {
         val empty = assertIs<EstimateResult.Failure>(e.estimate(img))
         assertEquals(EstimateError.InvalidResponse, empty.error)
         assertTrue(empty.diagnostic.orEmpty().contains("Leere KI-Antwort"))
+    }
+
+    @Test fun truncatedReplyIsRetriedWithCompactPrompt() = runTest {
+        val fake = FakeNano().apply {
+            replies.add(NanoResponse("""{"name":"Schnitzel","components":[{"name":"Schnitzel""", NanoFinishReason.MAX_TOKENS))
+            replies.add(NanoResponse("""{"name":"Schnitzel","components":[{"name":"Schnitzel","grams":170,"kcalPer100g":220}]}""", NanoFinishReason.STOP))
+        }
+        val success = assertIs<EstimateResult.Success>(GeminiNanoEstimator(fake, backgroundScope).estimate(img))
+        assertEquals("Schnitzel", success.estimate.name)
+        assertEquals(listOf(MealPrompt.NANO, MealPrompt.NANO_RETRY), fake.prompts)
+        assertTrue(success.diagnostic.orEmpty().contains("MAX_TOKENS"))
+        assertTrue(success.diagnostic.orEmpty().contains("STOP"))
+    }
+
+    @Test fun incompleteOuterObjectIsNotAccepted() = runTest {
+        val fake = FakeNano().apply {
+            reply = """{"name":"Essen","components":[{"name":"x","kcal":720}"""
+        }
+        val failure = assertIs<EstimateResult.Failure>(GeminiNanoEstimator(fake, backgroundScope).estimate(img))
+        assertEquals(EstimateError.InvalidResponse, failure.error)
+        assertEquals(2, fake.generateCalls)
     }
 
     @Test fun notAvailableIsUnavailableWithoutGenerate() = runTest {

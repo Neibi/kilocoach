@@ -27,6 +27,21 @@ object EstimateJsonParser {
     /** Liefert die Schätzung oder `null`, wenn der Text nichts Brauchbares enthält. */
     fun parse(text: String): MealEstimate? {
         val obj = firstObject(text) ?: return null
+        return parseObject(obj)
+    }
+
+    /** Lokale Antworten müssen ein vollständiges äußeres JSON-Objekt enthalten.
+     * Keine Rettung verschachtelter Objekte aus einer abgebrochenen Antwort. */
+    fun parseComplete(text: String): MealEstimate? {
+        val start = text.indexOf('{')
+        if (start < 0) return null
+        val end = matchingBrace(text, start)
+        if (end < 0) return null
+        val obj = runCatching { json.parseToJsonElement(text.substring(start, end + 1)) }.getOrNull() as? JsonObject ?: return null
+        return parseObject(obj)
+    }
+
+    private fun parseObject(obj: JsonObject): MealEstimate? {
         val name = (obj["name"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.trim().orEmpty()
         if (name.isEmpty()) return null
 

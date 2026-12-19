@@ -39,7 +39,7 @@ class GeminiNanoEstimator(
     override suspend fun estimate(image: ByteArray): EstimateResult {
         val started = System.nanoTime()
         var modelStatus = "unbekannt"
-        var raw: String? = null
+        val attempts = mutableListOf<NanoResponse>()
         fun diagnostic(stage: String, error: String? = null): String = buildString {
             appendLine("Gemini Nano – lokale Diagnose")
             appendLine("Modellstatus: $modelStatus")
@@ -47,10 +47,15 @@ class GeminiNanoEstimator(
             appendLine("JPEG: ${image.size} Bytes")
             appendLine("Ergebnis: $stage")
             if (error != null) appendLine("Fehler: ${error.take(4000)}")
-            appendLine("KI-Rohantwort:")
-            val answer = raw
-            append(answer?.take(16000) ?: "(keine Antwort)")
-            if (answer != null && answer.length > 16000) append("\n[gekürzt]")
+            appendLine("Maximale Ausgabetokens: $NANO_MAX_OUTPUT_TOKENS")
+            appendLine("Versuche: ${attempts.size}")
+            attempts.forEachIndexed { index, attempt ->
+                appendLine("Versuch ${index + 1} – FinishReason: ${attempt.finishReason}")
+                appendLine("KI-Rohantwort:")
+                val answer = attempt.text
+                appendLine(answer?.take(8000) ?: "(keine Antwort)")
+                if (answer != null && answer.length > 8000) appendLine("[gekürzt]")
+            }
         }
 
         try {
@@ -66,15 +71,17 @@ class GeminiNanoEstimator(
         }
 
         return try {
-            raw = client.generate(image, MealPrompt.TEXT)
-            val text = raw
-            if (text.isNullOrBlank()) {
-                EstimateResult.Failure(EstimateError.InvalidResponse, diagnostic("Leere KI-Antwort"))
-            } else {
-                val estimate = EstimateJsonParser.parse(text)
-                if (estimate != null) EstimateResult.Success(estimate, diagnostic("JSON erfolgreich verarbeitet"))
-                else EstimateResult.Failure(EstimateError.InvalidResponse, diagnostic("JSON ungültig oder Werte nicht verwendbar"))
+            for (prompt in listOf(MealPrompt.NANO, MealPrompt.NANO_RETRY)) {
+                val response = client.generate(image, prompt)
+                attempts.add(response)
+                val estimate = response.text?.let(EstimateJsonParser::parseComplete)
+                if (estimate != null && response.finishReason != NanoFinishReason.MAX_TOKENS) {
+                    return EstimateResult.Success(estimate, diagnostic("JSON erfolgreich verarbeitet"))
+                }
             }
+            val stage = if (attempts.last().text.isNullOrBlank()) "Leere KI-Antwort"
+                else "JSON ungültig, unvollständig oder Werte nicht verwendbar"
+            EstimateResult.Failure(EstimateError.InvalidResponse, diagnostic(stage))
         } catch (e: CancellationException) {
             throw e
         } catch (e: NanoInferenceException) {
