@@ -28,6 +28,7 @@ fun SettingsScreen(
     dataViewModel: DataViewModel,
     aiViewModel: AiSettingsViewModel,
     healthConnectButton: @Composable (enabled: Boolean, onResult: () -> Unit) -> Unit,
+    garminPanel: @Composable () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val aiState by aiViewModel.state.collectAsStateWithLifecycle()
@@ -50,6 +51,7 @@ fun SettingsScreen(
         AiSection(aiState, aiViewModel)
         PortionSection(state, viewModel)
         HealthConnectSection(state, viewModel, healthConnectButton)
+        garminPanel()
         DataSection(dataViewModel)
         SourcesSection()
     }

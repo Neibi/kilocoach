@@ -160,5 +160,5 @@
     <string name="profile_hc_baseline_decrease">Sockel um 500 Schritte verringern</string>
     <string name="profile_hc_baseline_increase">Sockel um 500 Schritte erhöhen</string>
     <string name="profile_hc_hint">Schritte über dem Sockel zählen als „Gehen“ (100 Schritte = 1 Minute). Der Basisfaktor sollte einen Tag mit etwa so vielen Schritten abbilden. Trage Gehen deshalb nicht zusätzlich von Hand ein. Eine Änderung des Sockels gilt ab heute, nicht für gestern oder frühere Tage.</string>
-    <string name="profile_hc_privacy">Die App liest nur Schritte, und zwar die von Google Fit. Die Daten bleiben auf dem Gerät und werden nicht weitergegeben.</string>
+    <string name="profile_hc_privacy">Kilocoach verwendet pro Tag Garmin-Schritte, sofern verfügbar, sonst Google Fit. Die Quellen werden nicht addiert. Die Daten bleiben auf dem Gerät.</string>
 </resources>

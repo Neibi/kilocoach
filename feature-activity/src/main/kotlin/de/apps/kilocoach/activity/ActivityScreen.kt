@@ -50,6 +50,7 @@ fun ActivityScreen(
     onOpenTypes: () -> Unit,
     onEditType: (String) -> Unit,
     onOpenDayCheck: (LogicalDate) -> Unit = {},
+    garminPanel: @Composable (LogicalDate) -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHost = remember { SnackbarHostState() }
@@ -89,6 +90,7 @@ fun ActivityScreen(
             HorizontalDivider()
             if (state.rows.isEmpty()) Text(stringResource(R.string.activity_empty), style = MaterialTheme.typography.bodyMedium)
             LazyColumn(modifier = Modifier.weight(1f)) {
+                item(key = "garmin-day-panel") { garminPanel(date) }
                 items(state.rows, key = { it.entry.id }) { row -> ActivityRowItem(row, onClick = { viewModel.onEntryClick(row) }, onCountsChange = { viewModel.onCountsChange(row, it) }) }
             }
         }

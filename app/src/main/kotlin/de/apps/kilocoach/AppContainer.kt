@@ -75,6 +75,7 @@ import de.apps.kilocoach.domain.weight.DeleteWeightMeasurement
 import de.apps.kilocoach.domain.weight.SaveWeightMeasurement
 import de.apps.kilocoach.domain.weight.WeightReminder
 import de.apps.kilocoach.healthconnect.HealthConnectStepsSource
+import de.apps.kilocoach.healthconnect.GarminHealthConnectSource
 import de.apps.kilocoach.intake.IntakeDependencies
 import de.apps.kilocoach.notifications.EveningAlarmScheduler
 import de.apps.kilocoach.notifications.NotificationController
@@ -239,6 +240,7 @@ class AppContainer(context: Context) :
 
     // Schritte aus Health Connect (Aufgabe 29, D-96): lazy, der HC-Client entsteht erst bei verfügbarem SDK.
     override val stepsSource: StepsSource by lazy { HealthConnectStepsSource(appContext, zoneProvider) }
+    val garminSource: GarminHealthConnectSource by lazy { GarminHealthConnectSource(appContext, zoneProvider) }
     private val syncSteps: SyncSteps by lazy {
         SyncSteps(stepsSource, settingsRepository, activityTypeRepository, activityRepository, clock, zoneProvider)
     }

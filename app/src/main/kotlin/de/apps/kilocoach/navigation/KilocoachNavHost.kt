@@ -27,6 +27,7 @@ import de.apps.kilocoach.TopLevelDestination
 import de.apps.kilocoach.activity.ActivityGraphRoute
 import de.apps.kilocoach.activity.ActivityRoute
 import de.apps.kilocoach.HealthConnectButton
+import de.apps.kilocoach.GarminPanel
 import de.apps.kilocoach.NotificationHint
 import de.apps.kilocoach.activity.activityGraph
 import de.apps.kilocoach.dashboard.DashboardGraphRoute
@@ -120,8 +121,8 @@ fun KilocoachNavHost(container: AppContainer) {
             weightGraph(container)
             composable<MoreRoute> { MoreScreen(onOpen = { navController.navigate(it) }) }
             // Knopf „Mit Health Connect verbinden“ (Aufgabe 29): der Berechtigungsdialog braucht connect-client, daher als Slot aus :app.
-            profileGraph(container, healthConnectButton = { enabled, onResult -> HealthConnectButton(container, enabled, onResult) })
-            activityGraph(container, onNavigate = { navController.navigate(it) }, onOpenDayCheck = { navController.openDayCheck(it) })
+            profileGraph(container, healthConnectButton = { enabled, onResult -> HealthConnectButton(container, enabled, onResult) }, garminPanel = { GarminPanel(container, showSetup = true) })
+            activityGraph(container, onNavigate = { navController.navigate(it) }, onOpenDayCheck = { navController.openDayCheck(it) }, garminPanel = { date -> GarminPanel(container, date, showSetup = false) })
         }
     }
 }

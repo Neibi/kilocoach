@@ -37,6 +37,7 @@ fun NavGraphBuilder.onboardingGraph(deps: ProfileDependencies) {
 fun NavGraphBuilder.profileGraph(
     deps: ProfileDependencies,
     healthConnectButton: @Composable (enabled: Boolean, onResult: () -> Unit) -> Unit,
+    garminPanel: @Composable () -> Unit = {},
 ) {
     navigation<ProfileGraphRoute>(startDestination = ProfileRoute) {
         composable<ProfileRoute> {
@@ -51,7 +52,7 @@ fun NavGraphBuilder.profileGraph(
             val viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(deps))
             val dataViewModel: DataViewModel = viewModel(factory = DataViewModel.factory(deps))
             val aiViewModel: AiSettingsViewModel = viewModel(factory = AiSettingsViewModel.factory(deps))
-            SettingsScreen(viewModel, dataViewModel, aiViewModel, healthConnectButton)
+            SettingsScreen(viewModel, dataViewModel, aiViewModel, healthConnectButton, garminPanel)
         }
     }
 }

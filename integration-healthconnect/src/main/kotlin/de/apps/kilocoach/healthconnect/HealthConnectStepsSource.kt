@@ -1,6 +1,6 @@
 // Diese Datei liest Tagesschritte aus Health Connect und setzt damit die StepsSource aus core-domain um (D-96).
 // Eingaben sind der Application-Context und der ZoneProvider (:app, AppContainer); der HC-Client entsteht lazy und nur bei verfügbarem SDK.
-// Gelesen werden nur Schritte von Google Fit (D-99). Genutzt wird sie von SyncSteps und dem Einstellungsscreen; alle Fehler werden geschluckt (leer bzw. false), nie geworfen.
+// Garmin Connect wird pro Tag bevorzugt; Google Fit ist nur Ersatzquelle, keine Addition. Genutzt wird sie von SyncSteps und dem Einstellungsscreen; alle Fehler werden geschluckt (leer bzw. false), nie geworfen.
 package de.apps.kilocoach.healthconnect
 
 import android.content.Context
@@ -51,16 +51,19 @@ class HealthConnectStepsSource(
         val result = LinkedHashMap<LogicalDate, Long>()
         for (date in dates) {
             try {
-                val response = client.aggregate(
-                    AggregateRequest(
-                        metrics = setOf(StepsRecord.COUNT_TOTAL),
-                        timeRangeFilter = TimeRangeFilter.between(
-                            LogicalDay.startOf(date, zone), LogicalDay.startOf(date.plusDays(1), zone),
+                val steps = preferredStepCount { origin ->
+                    val response = client.aggregate(
+                        AggregateRequest(
+                            metrics = setOf(StepsRecord.COUNT_TOTAL),
+                            timeRangeFilter = TimeRangeFilter.between(
+                                LogicalDay.startOf(date, zone), LogicalDay.startOf(date.plusDays(1), zone),
+                            ),
+                            dataOriginFilter = setOf(DataOrigin(origin)),
                         ),
-                        dataOriginFilter = setOf(DataOrigin(STEPS_ORIGIN_PACKAGE)),
-                    ),
-                )
-                result[date] = response[StepsRecord.COUNT_TOTAL] ?: 0L
+                    )
+                    response[StepsRecord.COUNT_TOTAL]
+                }
+                if (steps != null) result[date] = steps
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -71,10 +74,16 @@ class HealthConnectStepsSource(
     }
 
     companion object {
-        /** Einzige Schritte-Quelle: Google Fit (D-99). Der Schrittzähler des Handys zählt auch Radfahren als Schritte. */
+        const val GARMIN_ORIGIN_PACKAGE = "com.garmin.android.apps.connectmobile"
         const val STEPS_ORIGIN_PACKAGE = "com.google.android.apps.fitness"
 
         /** Einzige angeforderte Berechtigung: Schritte lesen (kein Schreiben, kein Hintergrundlesen). */
         val REQUIRED_PERMISSIONS: Set<String> = setOf(HealthPermission.getReadPermission(StepsRecord::class))
     }
 }
+
+
+/** Nur eine Herkunft je Tag: auch eine echte Garmin-Null ist kein Grund für einen Fit-Ersatz. */
+internal suspend fun preferredStepCount(read: suspend (String) -> Long?): Long? =
+    read(HealthConnectStepsSource.GARMIN_ORIGIN_PACKAGE)
+        ?: read(HealthConnectStepsSource.STEPS_ORIGIN_PACKAGE)

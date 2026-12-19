@@ -6,8 +6,8 @@ android {
     namespace = "de.apps.kilocoach"
     defaultConfig {
         applicationId = "de.apps.kilocoach"
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
     buildTypes {
         release {

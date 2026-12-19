@@ -41,6 +41,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -164,10 +166,14 @@ private fun PhotoImage(uri: String) {
 
 @Composable
 private fun NanoDiagnosticContent(details: String) {
+    var expanded by remember(details) { mutableStateOf(false) }
     HorizontalDivider()
-    Text(stringResource(R.string.intake_photo_nano_diagnostics), style = MaterialTheme.typography.titleMedium)
-    SelectionContainer {
-        Text(details, style = MaterialTheme.typography.bodyMedium)
+    OutlinedButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+        Text(stringResource(if (expanded) R.string.intake_photo_nano_diagnostics_hide else R.string.intake_photo_nano_diagnostics_show))
+    }
+    if (expanded) {
+        Text(stringResource(R.string.intake_photo_nano_diagnostics), style = MaterialTheme.typography.titleMedium)
+        SelectionContainer { Text(details, style = MaterialTheme.typography.bodyMedium) }
     }
 }
 

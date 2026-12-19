@@ -17,6 +17,22 @@
 
     <!-- Health Connect (Aufgabe 29, D-96) -->
     <string name="hc_connect">Mit Health Connect verbinden</string>
-    <string name="hc_rationale_title">Schritte aus Health Connect</string>
-    <string name="hc_rationale_text">Kilocoach liest nur deine Schritte, um sie als Gehen in die Kalorienbilanz einzurechnen. Die Daten bleiben auf dem Gerät und werden nicht weitergegeben. Die App schreibt nichts nach Health Connect und liest nicht im Hintergrund.</string>
+    <string name="hc_rationale_title">Garmin und Schritte aus Health Connect</string>
+    <string name="hc_rationale_text">Kilocoach liest Schritte für die bestehende Aktivitätsbilanz; Garmin-Daten werden bevorzugt. Optional werden Garmin-Aktivkalorien, Gesamtkalorien, Distanz und Gewicht nur angezeigt, nicht zusätzlich in die Bilanz eingerechnet. Die Daten bleiben auf dem Gerät. Kilocoach schreibt nichts nach Health Connect und liest nicht im Hintergrund.</string>
+    <string name="garmin_title">Garmin Connect</string>
+    <string name="garmin_setup">In Garmin Connect die Freigabe für Health Connect aktivieren und deine Uhr synchronisieren. Danach hier die Leseberechtigungen erteilen.</string>
+    <string name="garmin_grant">Garmin-Daten freigeben</string>
+    <string name="garmin_refresh">Garmin-Daten aktualisieren</string>
+    <string name="garmin_loading">Garmin-Daten werden gelesen …</string>
+    <string name="garmin_unavailable">Health Connect nicht verfügbar.</string>
+    <string name="garmin_missing_permissions">Nicht alle Leseberechtigungen erteilt.</string>
+    <string name="garmin_no_data">Keine Garmin-Daten für diesen Tag verfügbar.</string>
+    <string name="garmin_read_error">Einige Garmin-Daten konnten nicht gelesen werden.</string>
+    <string name="garmin_day">Kilocoach-Tag: 03:00 bis 03:00 Uhr</string>
+    <string name="garmin_steps">Schritte</string>
+    <string name="garmin_active">Aktivkalorien</string>
+    <string name="garmin_total">Gesamtkalorien</string>
+    <string name="garmin_distance">Distanz</string>
+    <string name="garmin_weight">Letztes Gewicht am Tag</string>
+    <string name="garmin_no_double">Garmin-Kalorien sind Vergleichswerte und werden nicht zusätzlich zur Bilanz addiert. Gewicht wird nur angezeigt.</string>
 </resources>

@@ -4,6 +4,7 @@
 package de.apps.kilocoach.activity
 
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.Composable
 import de.apps.kilocoach.domain.time.LogicalDate
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -13,7 +14,7 @@ import de.apps.kilocoach.activity.types.ActivityTypeScreen
 import de.apps.kilocoach.activity.types.ActivityTypeViewModel
 
 /** Graph des Features activity; Startziel ist [ActivityRoute] (heute). [onOpenDayCheck] öffnet den Tagescheck des gewählten Tages (:app verdrahtet es). */
-fun NavGraphBuilder.activityGraph(deps: ActivityDependencies, onNavigate: (Any) -> Unit, onOpenDayCheck: (LogicalDate) -> Unit = {}) {
+fun NavGraphBuilder.activityGraph(deps: ActivityDependencies, onNavigate: (Any) -> Unit, onOpenDayCheck: (LogicalDate) -> Unit = {}, garminPanel: @Composable (LogicalDate) -> Unit = {}) {
     navigation<ActivityGraphRoute>(startDestination = ActivityRoute()) {
         composable<ActivityRoute> { entry ->
             val route = entry.toRoute<ActivityRoute>()
@@ -23,6 +24,7 @@ fun NavGraphBuilder.activityGraph(deps: ActivityDependencies, onNavigate: (Any) 
                 onOpenTypes = { onNavigate(ActivityTypesRoute()) },
                 onEditType = { onNavigate(ActivityTypesRoute(it)) },
                 onOpenDayCheck = onOpenDayCheck,
+                garminPanel = garminPanel,
             )
         }
         composable<ActivityTypesRoute> { entry ->

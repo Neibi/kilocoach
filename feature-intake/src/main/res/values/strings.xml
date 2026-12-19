@@ -188,4 +188,6 @@
     <string name="intake_title_meals">Mahlzeiten</string>
     <string name="intake_open_daycheck">Tagescheck</string>
     <string name="intake_photo_nano_diagnostics">Technische KI-Diagnose (nur lokal, Text zum Kopieren auswählen)</string>
+    <string name="intake_photo_nano_diagnostics_show">Technische KI-Diagnose anzeigen</string>
+    <string name="intake_photo_nano_diagnostics_hide">Technische KI-Diagnose einklappen</string>
 </resources>
