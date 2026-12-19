@@ -32,8 +32,37 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      - name: Persistent debug signing key (optional)
+        if: github.event_name != 'pull_request'
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.KILOCOACH_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p "$HOME/.android"
+            printf '%s' "$DEBUG_KEYSTORE_B64" | base64 --decode > "$HOME/.android/debug.keystore"
+            chmod 600 "$HOME/.android/debug.keystore"
+          else
+            echo "::notice::Using ephemeral debug signing; export data before updating with another signing key."
+          fi
+
       - name: Build, Unit-Tests, Lint
         run: ./gradlew assembleDebug testDebugUnitTest :core-domain:test lintDebug --continue --no-configuration-cache
+
+      - name: Paket und SHA256-Prüfsumme
+        if: success()
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/kilocoach-1.0-debug.apk
+          (cd dist && sha256sum kilocoach-1.0-debug.apk > SHA256SUMS.txt)
+
+      - name: APK bereitstellen
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kilocoach-debug-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Testberichte bei Fehlern
         if: failure()
