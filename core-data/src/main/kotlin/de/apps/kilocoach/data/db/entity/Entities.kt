@@ -105,6 +105,8 @@ data class ActivityEntryEntity(
     val externalId: String?,
     val excluded: Boolean,
     val steps: Int? = null,
+    val garminActiveKcal: Double? = null,
+    val garminSessionSteps: Int? = null,
 )
 
 @Entity(tableName = "day_record", indices = [Index("logicalDate", unique = true)])

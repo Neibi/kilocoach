@@ -53,10 +53,10 @@ fun ActivityType.toEntity() =
     ActivityTypeEntity(id = id, updatedAt = updatedAt, name = name, met = met, hcExerciseType = hcExerciseType)
 
 fun ActivityEntryEntity.toDomain() =
-    ActivityEntry(id, updatedAt, logicalDate, typeId, durationMin, distanceKm, source, sourceApp, externalId, excluded, steps)
+    ActivityEntry(id, updatedAt, logicalDate, typeId, durationMin, distanceKm, source, sourceApp, externalId, excluded, steps, garminActiveKcal, garminSessionSteps)
 
 fun ActivityEntry.toEntity() =
-    ActivityEntryEntity(id, updatedAt, logicalDate, typeId, durationMin, distanceKm, source, sourceApp, externalId, excluded, steps)
+    ActivityEntryEntity(id, updatedAt, logicalDate, typeId, durationMin, distanceKm, source, sourceApp, externalId, excluded, steps, garminActiveKcal, garminSessionSteps)
 
 fun DayRecordEntity.toDomain() = DayRecord(id, updatedAt, logicalDate, closed, closedAt)
 fun DayRecord.toEntity() = DayRecordEntity(id, updatedAt, logicalDate, closed, closedAt)

@@ -9,7 +9,20 @@ import de.apps.kilocoach.domain.model.ActivityType
 
 object ActivityEnergy {
     /** Netto-kcal eines Eintrags aus seiner gespeicherten Dauer, siehe [netKcal] mit [type] und [durationMin]. */
-    fun netKcal(entry: ActivityEntry, type: ActivityType?, bmr: Double): Double = netKcal(type, entry.durationMin, bmr)
+    fun netKcal(entry: ActivityEntry, type: ActivityType?, bmr: Double, dayEntries: List<ActivityEntry> = emptyList()): Double {
+        if (GarminImportPlan.isTraining(entry)) {
+            entry.garminActiveKcal?.takeIf { it.isFinite() && it >= 0.0 }?.let { return it }
+        }
+        var minutes = entry.durationMin
+        if (StepsSyncPlan.isStepsEntry(entry)) {
+            val trainings = dayEntries.filter { !it.excluded && GarminImportPlan.isTraining(it) }
+            // Without reliable overlap information, conservatively do not also count step-derived energy.
+            if (trainings.any { it.garminSessionSteps == null }) return 0.0
+            val overlap = trainings.sumOf { (it.garminSessionSteps ?: 0).toLong() }
+            minutes = (minutes - StepsSyncPlan.minutes(overlap, 0)).coerceAtLeast(0)
+        }
+        return netKcal(type, minutes, bmr)
+    }
 
     /** Netto-kcal für [durationMin] Minuten, ungerundet (D-35), [E4]/D-113. Fehlender Typ oder fehlendes `met` ergibt 0.0. */
     fun netKcal(type: ActivityType?, durationMin: Int, bmr: Double): Double =

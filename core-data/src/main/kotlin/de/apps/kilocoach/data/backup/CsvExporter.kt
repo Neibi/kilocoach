@@ -49,11 +49,13 @@ class CsvExporter(
         val mealRows = db.intakeDao().getAll().map { it.toDomain() }.sortedWith(compareBy({ it.timestamp }, { it.id })).map {
             CsvFormat.row(CsvFormat.date(it.logicalDate), CsvFormat.time(it.timestamp, zone), it.name, it.kcal.toString(), sourceText(it.source))
         }
-        val activityRows = db.activityEntryDao().getAll().map { it.toDomain() }.filter { !it.excluded }
+        val allActivities = db.activityEntryDao().getAll().map { it.toDomain() }
+        val activityDays = allActivities.groupBy { it.logicalDate }
+        val activityRows = allActivities.filter { !it.excluded }
             .sortedWith(compareBy({ it.logicalDate }, { it.updatedAt }, { it.id })).map {
                 val type = types[it.typeId]
                 // Tage ohne Tageswerte (vor dem Starttag) haben keinen Grundumsatz und ergeben 0 kcal.
-                val kcal = ActivityEnergy.netKcal(it, type, bmrByDate[it.logicalDate] ?: 0.0).roundToInt()
+                val kcal = ActivityEnergy.netKcal(it, type, bmrByDate[it.logicalDate] ?: 0.0, activityDays[it.logicalDate].orEmpty()).roundToInt()
                 CsvFormat.row(CsvFormat.date(it.logicalDate), type?.name ?: UNKNOWN_ACTIVITY, it.durationMin.toString(), kcal.toString())
             }
         val weightRows = db.weightDao().getAll().map { it.toDomain() }.sortedWith(compareBy({ it.timestamp }, { it.id })).map {

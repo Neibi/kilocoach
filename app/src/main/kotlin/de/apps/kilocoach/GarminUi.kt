@@ -13,6 +13,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -35,6 +38,8 @@ fun GarminPanel(container: AppContainer, date: LogicalDate? = null, showSetup: B
     val day = date ?: LogicalDay.of(container.clock.now(), container.zoneProvider.zone())
     var revision by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
+    var showDiagnostic by remember { mutableStateOf(false) }
+    val diagnostic by container.garminImportReport.collectAsStateWithLifecycle()
     val data by produceState<GarminDayData?>(null, container, day, revision) {
         value = null
         value = container.garminSource.readDay(day)
@@ -42,7 +47,7 @@ fun GarminPanel(container: AppContainer, date: LogicalDate? = null, showSetup: B
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { revision++ }
     val launcher = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) {
         revision++
-        scope.launch { container.syncStepsNow() }
+        scope.launch { container.syncStepsNow(); container.syncGarminNow(); revision++ }
     }
 
     // Activities: show panel only when Health Connect is permitted or data is present; setup is in settings.
@@ -73,11 +78,15 @@ fun GarminPanel(container: AppContainer, date: LogicalDate? = null, showSetup: B
                         GarminValue(R.string.garmin_weight, snapshot.weightKg?.let { String.format(Locale.GERMANY, "%.1f kg", it) })
                         Text(stringResource(R.string.garmin_no_double), style = MaterialTheme.typography.bodySmall)
                     }
-                    OutlinedButton(onClick = { scope.launch { container.syncStepsNow(); revision++ } }) {
+                    OutlinedButton(onClick = { scope.launch { container.syncStepsNow(); container.syncGarminNow(); revision++ } }) {
                         Text(stringResource(R.string.garmin_refresh))
                     }
                 }
             }
+            OutlinedButton(onClick = { showDiagnostic = !showDiagnostic }) {
+                Text(if (showDiagnostic) "Importdiagnose einklappen" else "Garmin-Importdiagnose")
+            }
+            if (showDiagnostic) SelectionContainer { Text(diagnostic, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

@@ -40,6 +40,8 @@ import de.apps.kilocoach.domain.activity.AddActivityEntry
 import de.apps.kilocoach.domain.activity.DeleteActivityType
 import de.apps.kilocoach.domain.activity.StepsSource
 import de.apps.kilocoach.domain.activity.SyncSteps
+import de.apps.kilocoach.domain.activity.GarminImportPlan
+import de.apps.kilocoach.domain.time.LogicalDay
 import de.apps.kilocoach.domain.balance.ObserveDaySummaries
 import de.apps.kilocoach.domain.food.FoodCatalog
 import de.apps.kilocoach.domain.food.ProductLookup
@@ -255,6 +257,54 @@ class AppContainer(context: Context) :
                 throw e
             } catch (_: Exception) {
                 // Der nächste Sync versucht es erneut; nichts Sensibles loggen.
+            }
+        }
+    }
+
+    private val garminMutex = Mutex()
+    private val _garminImportReport = MutableStateFlow("Noch kein Import ausgeführt.")
+    val garminImportReport: StateFlow<String> = _garminImportReport
+
+    suspend fun syncGarminNow() {
+        garminMutex.withLock {
+            _garminImportReport.value = "Garmin-Daten werden importiert …"
+            try {
+                val now = clock.now()
+                val zone = zoneProvider.zone()
+                val today = LogicalDay.of(now, zone)
+                val start = settingsRepository.observe().first().startDate
+                if (start == null || start > today) {
+                    _garminImportReport.value = "Kein gültiges Startdatum. Bitte zuerst das Profil einrichten."
+                    return@withLock
+                }
+                val from = maxOf(start, today.minusDays(29))
+                val imported = garminSource.readImport(from, today, now)
+                val existingWeights = weightRepository.observeAll().first()
+                val weights = GarminImportPlan.newWeights(imported.weights, existingWeights, start, today, zone, now)
+                for (weight in weights) weightRepository.upsert(weight)
+                val existing = activityRepository.observeRange(from, today).first().associateBy { it.externalId }
+                val types = activityTypeRepository.observeAll().first().map { it.id }.toMutableSet()
+                var newCount = 0
+                var changed = 0
+                for (training in imported.trainings) {
+                    val type = GarminImportPlan.type(training, now)
+                    if (types.add(type.id)) activityTypeRepository.upsert(type)
+                    val initial = GarminImportPlan.training(training, null, now)
+                    val previous = existing[initial.externalId]
+                    val entry = GarminImportPlan.training(training, previous, now)
+                    if (previous == null || previous != entry.copy(updatedAt = previous.updatedAt)) {
+                        activityRepository.upsert(entry)
+                        if (previous == null) newCount++ else changed++
+                    }
+                }
+                _garminImportReport.value = imported.diagnostic +
+                    "\nGewicht: ${weights.size} neu übernommen; ${imported.weights.size - weights.size} vorhanden, gleicher Wert, Starttag oder ungültig." +
+                    "\nTraining: $newCount neu, $changed aktualisiert, ${imported.trainings.size - newCount - changed} unverändert." +
+                    "\nTrainingsenergie zählt mit; Trainingsschritte werden von der Schrittenergie abgezogen. Ohne Trainingsschritte entfällt an diesem Tag die zusätzliche Schrittenergie."
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _garminImportReport.value = "Garmin-Import fehlgeschlagen: ${e.javaClass.simpleName}"
             }
         }
     }

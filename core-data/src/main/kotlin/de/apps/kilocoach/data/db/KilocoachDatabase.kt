@@ -41,7 +41,7 @@ import de.apps.kilocoach.data.db.entity.WeightEntity
         DayRecordEntity::class,
         SettingsPeriodEntity::class,
     ],
-    version = 10,
+    version = 11,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
@@ -141,6 +141,13 @@ abstract class KilocoachDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `activity_entry` ADD COLUMN `garminActiveKcal` REAL")
+                db.execSQL("ALTER TABLE `activity_entry` ADD COLUMN `garminSessionSteps` INTEGER")
+            }
+        }
+
         private const val GYM_SEED_ID = "6f1a0c1e-0004-4a14-9b00-000000000004"
         private const val CYCLING_SEED_ID = "6f1a0c1e-0003-4a14-9b00-000000000003"
 
@@ -151,7 +158,7 @@ abstract class KilocoachDatabase : RoomDatabase() {
             name: String? = FILE_NAME,
         ): KilocoachDatabase =
             Room.databaseBuilder(context.applicationContext, KilocoachDatabase::class.java, name)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11)
                 .addCallback(SeedCallback(seeders))
                 .build()
     }

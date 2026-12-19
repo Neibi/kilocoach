@@ -121,7 +121,7 @@ class ObserveDaySummaries(
             val period = SettingsHistory.settingsAt(date, inputs.periods) ?: return emptyList()
             val activityKcal = activitiesByDay[date].orEmpty()
                 .filter { !it.excluded }
-                .sumOf { ActivityEnergy.netKcal(it, types[it.typeId], bmr) }
+                .sumOf { ActivityEnergy.netKcal(it, types[it.typeId], bmr, activitiesByDay[date].orEmpty()) }
             val tdee = EnergyCalculator.tdee(bmr, period.baseFactor, activityKcal)
             val minIntake = EnergyCalculator.minIntake(bmr)
             val dayIntake = intakeByDay[date].orEmpty()

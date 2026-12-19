@@ -14,6 +14,7 @@ import de.apps.kilocoach.domain.repository.SettingsRepository
 import de.apps.kilocoach.domain.repository.WeightRepository
 import de.apps.kilocoach.domain.time.LogicalDate
 import de.apps.kilocoach.domain.weight.DeleteWeightMeasurement
+import de.apps.kilocoach.domain.activity.GarminImportPlan
 import de.apps.kilocoach.domain.weight.SaveWeightMeasurement
 import de.apps.kilocoach.domain.weight.WeightError
 import de.apps.kilocoach.domain.weight.WeightMeasurement
@@ -33,7 +34,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** Eine Zeile der Liste; [canDelete] ist `false` für die Startmessung (D-79). */
-data class WeightRow(val id: String, val date: LogicalDate, val kg: Double, val canDelete: Boolean)
+data class WeightRow(val id: String, val date: LogicalDate, val kg: Double, val canDelete: Boolean, val isGarmin: Boolean = false)
 
 /**
  * Erfassungsdialog. [id] ist `null` bei einer neuen Messung (Datum wählbar zwischen [minDate] und [maxDate]),
@@ -92,7 +93,7 @@ class WeightViewModel(
             weeklyChangeKg = WeightTrend.weeklyChangeKg(day, weights),
             rows = weights
                 .sortedWith(compareByDescending<WeightMeasurement> { it.logicalDate }.thenByDescending { it.timestamp })
-                .map { WeightRow(it.id, it.logicalDate, it.kg, DeleteWeightMeasurement.canDelete(it, start)) },
+                .map { WeightRow(it.id, it.logicalDate, it.kg, DeleteWeightMeasurement.canDelete(it, start) && !GarminImportPlan.isWeight(it.id), GarminImportPlan.isWeight(it.id)) },
             edit = l.edit,
             confirmDelete = l.confirmDelete,
             deleted = l.deleted,

@@ -196,9 +196,11 @@ internal object DtoMapper {
         fun activity(d: ActivityDto): ActivityEntry {
             if (d.durationMin < 0) flag(BackupErrorCode.INVALID_VALUE, "durationMin")
             nonNegative(d.distanceKm, "distanceKm")
+            nonNegative(d.garminActiveKcal, "garminActiveKcal")
+            if ((d.garminSessionSteps ?: 0) < 0) flag(BackupErrorCode.INVALID_VALUE, "garminSessionSteps")
             return ActivityEntry(
                 d.id, instant(d.updatedAt, "updatedAt"), date(d.logicalDate, "logicalDate"), d.typeId, d.durationMin,
-                d.distanceKm, enum<ActivitySource>(d.source, "source"), d.sourceApp, d.externalId, d.excluded, d.steps,
+                d.distanceKm, enum<ActivitySource>(d.source, "source"), d.sourceApp, d.externalId, d.excluded, d.steps, d.garminActiveKcal, d.garminSessionSteps,
             )
         }
 
@@ -234,7 +236,7 @@ internal object DtoMapper {
     private fun DrinkType.toDto() = DrinkTypeDto(id, updatedAt.toString(), name, kcalPerLiter, amountsMl, favorite)
     private fun ActivityType.toDto() = ActivityTypeDto(id, updatedAt.toString(), name, met, hcExerciseType)
     private fun ActivityEntry.toDto() = ActivityDto(
-        id, updatedAt.toString(), logicalDate.toString(), typeId, durationMin, distanceKm, source.name, sourceApp, externalId, excluded, steps,
+        id, updatedAt.toString(), logicalDate.toString(), typeId, durationMin, distanceKm, source.name, sourceApp, externalId, excluded, steps, garminActiveKcal, garminSessionSteps,
     )
     private fun DayRecord.toDto() = DayRecordDto(id, updatedAt.toString(), logicalDate.toString(), closed, closedAt?.toString())
     private fun AppSettings.toDto() = SettingsDto(

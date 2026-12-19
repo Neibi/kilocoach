@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val container = (application as KilocoachApp).container
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { container.syncStepsNow() }
+            repeatOnLifecycle(Lifecycle.State.STARTED) { container.syncStepsNow(); container.syncGarminNow() }
         }
         setContent {
             KilocoachTheme {

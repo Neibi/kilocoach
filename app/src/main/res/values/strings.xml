@@ -34,5 +34,5 @@
     <string name="garmin_total">Gesamtkalorien</string>
     <string name="garmin_distance">Distanz</string>
     <string name="garmin_weight">Letztes Gewicht am Tag</string>
-    <string name="garmin_no_double">Garmin-Kalorien sind Vergleichswerte und werden nicht zusätzlich zur Bilanz addiert. Gewicht wird nur angezeigt.</string>
+    <string name="garmin_no_double">Garmin-Tageskalorien bleiben Vergleichswerte. Einzelne Trainings zählen mit; Trainingsschritte werden bei der Schrittenergie berücksichtigt. Gewicht wird automatisch übernommen.</string>
 </resources>

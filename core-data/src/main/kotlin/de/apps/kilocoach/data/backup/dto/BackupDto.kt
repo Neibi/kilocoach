@@ -117,6 +117,8 @@ data class ActivityDto(
     val excluded: Boolean,
     /** Rohe Tagesschritte eines Schritte-Eintrags (Aufgabe 29, D-96); fehlt in älteren Dateien: `null`. */
     val steps: Int? = null,
+    val garminActiveKcal: Double? = null,
+    val garminSessionSteps: Int? = null,
 )
 
 @Serializable

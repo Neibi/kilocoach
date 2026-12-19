@@ -72,10 +72,11 @@ fun WeightScreen(viewModel: WeightViewModel) {
                 val date = formatDate(row.date)
                 ListItem(
                     headlineContent = { Text(date) },
+                    supportingContent = if (row.isGarmin) ({ Text("Garmin Connect") }) else null,
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(formatKg(row.kg), style = MaterialTheme.typography.titleMedium)
-                            IconButton(onClick = { viewModel.onEditClick(row) }) {
+                            if (!row.isGarmin) IconButton(onClick = { viewModel.onEditClick(row) }) {
                                 Icon(painterResource(R.drawable.ic_edit), contentDescription = stringResource(R.string.weight_edit_cd, date))
                             }
                             if (row.canDelete) {

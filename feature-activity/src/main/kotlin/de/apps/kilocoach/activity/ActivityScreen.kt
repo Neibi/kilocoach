@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.apps.kilocoach.domain.model.ActivitySource
+import de.apps.kilocoach.domain.activity.GarminImportPlan
 import de.apps.kilocoach.domain.time.LogicalDate
 import de.apps.kilocoach.ui.components.DayNavigator
 import de.apps.kilocoach.ui.components.DayPickerDialog
@@ -120,6 +121,7 @@ fun ActivityScreen(
 @Composable
 private fun ActivityRowItem(row: ActivityRow, onClick: () -> Unit, onCountsChange: (Boolean) -> Unit) {
     val entry = row.entry
+    val isGarmin = GarminImportPlan.isTraining(entry)
     val details = buildList {
         val steps = entry.steps
         if (row.isSteps && steps != null) {
@@ -137,11 +139,12 @@ private fun ActivityRowItem(row: ActivityRow, onClick: () -> Unit, onCountsChang
     val typeName = row.typeName ?: stringResource(R.string.activity_unknown_type)
     val counts = stringResource(R.string.activity_counts)
     ListItem(
-        modifier = if (row.isSteps) Modifier else Modifier.clickable(onClick = onClick),
+        modifier = if (row.isSteps || isGarmin) Modifier else Modifier.clickable(onClick = onClick),
         headlineContent = { Text(if (row.isSteps) stringResource(R.string.activity_steps_name, typeName) else typeName) },
         supportingContent = {
             Column {
                 Text(details)
+                if (isGarmin) Text(if (entry.garminActiveKcal != null) "Garmin-Aktivkalorien" else "MET-Schätzung (falls verfügbar)", style = MaterialTheme.typography.bodySmall)
                 if (row.possiblyDouble) {
                     Text(
                         stringResource(R.string.activity_possibly_double),
@@ -152,7 +155,7 @@ private fun ActivityRowItem(row: ActivityRow, onClick: () -> Unit, onCountsChang
             }
         },
         trailingContent = {
-            if (row.isSteps) {
+            if (row.isSteps || isGarmin) {
                 Column(horizontalAlignment = Alignment.End) {
                     row.kcal?.let { Text(formatKcal(it)) }
                     Text(counts, style = MaterialTheme.typography.labelSmall)

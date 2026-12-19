@@ -14,6 +14,7 @@ import de.apps.kilocoach.domain.activity.ActivityError
 import de.apps.kilocoach.domain.activity.ActivityField
 import de.apps.kilocoach.domain.activity.ActivityValidator
 import de.apps.kilocoach.domain.activity.AddActivityEntry
+import de.apps.kilocoach.domain.activity.GarminImportPlan
 import de.apps.kilocoach.domain.activity.StepsSyncPlan
 import de.apps.kilocoach.domain.model.ActivityEntry
 import de.apps.kilocoach.domain.model.ActivityType
@@ -132,14 +133,14 @@ class ActivityViewModel(
     private fun buildState(d: DayData, f: Form): ActivityUiState {
         val typesById = d.types.associateBy { it.id }
         val rows = d.entries.map { e ->
-            val kcal = d.bmr?.takeIf { !e.excluded }?.let { ActivityEnergy.netKcal(e, typesById[e.typeId], it) }
+            val kcal = d.bmr?.takeIf { !e.excluded }?.let { ActivityEnergy.netKcal(e, typesById[e.typeId], it, d.entries) }
             ActivityRow(
                 e, typesById[e.typeId]?.name, kcal?.roundToInt(),
                 isSteps = StepsSyncPlan.isStepsEntry(e), possiblyDouble = StepsSyncPlan.isPossiblyDouble(e, d.entries),
             )
         }
         val sum = d.bmr?.let { bmr ->
-            d.entries.filter { !it.excluded }.sumOf { ActivityEnergy.netKcal(it, typesById[it.typeId], bmr) }.roundToInt()
+            d.entries.filter { !it.excluded }.sumOf { ActivityEnergy.netKcal(it, typesById[it.typeId], bmr, d.entries) }.roundToInt()
         }
         val dialog = f.dialog
         var previewKcal: Int? = null
@@ -154,7 +155,7 @@ class ActivityViewModel(
             maxDate = d.ctx.max,
             rows = rows,
             sumKcal = sum,
-            types = d.types.sortedBy { it.name.lowercase() },
+            types = d.types.filterNot { GarminImportPlan.isType(it.id) }.sortedBy { it.name.lowercase() },
             showTypePicker = f.picker,
             dialog = dialog,
             dialogBlocked = blocked,
@@ -194,7 +195,7 @@ class ActivityViewModel(
 
     fun onEntryClick(row: ActivityRow) {
         val e = row.entry
-        if (row.isSteps) return
+        if (row.isSteps || GarminImportPlan.isTraining(row.entry)) return
         val type = state.value.types.firstOrNull { it.id == e.typeId }
         val dialog = EntryDialogState(type, e, e.durationMin.toString())
         form.update { it.copy(dialog = dialog) }

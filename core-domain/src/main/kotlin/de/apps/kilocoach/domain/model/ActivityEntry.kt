@@ -26,4 +26,6 @@ data class ActivityEntry(
     val excluded: Boolean,
     /** Rohe Tagesschritte eines Schritte-Eintrags aus Health Connect (D-96); `null` bei allen anderen Einträgen. */
     val steps: Int? = null,
+    val garminActiveKcal: Double? = null,
+    val garminSessionSteps: Int? = null,
 )
